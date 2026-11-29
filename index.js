@@ -21,8 +21,10 @@ const PROMPT_KEY = 'rpg_living_scene_injection';
 
 const I18N = {
     en: {
+        set_sec_voice: 'Voice', set_voice_on: 'Voice the novel', set_voice_src: 'Where the voice comes from:', vsrc_google: 'Google AI Studio (its own key)', vsrc_scene: 'Same as the scene model (NagaAI, OpenRouter…)', vsrc_own: 'Another OpenAI-style service (address and key)', voice_scene_note: 'The voice is asked for where the scene model above works: {host}. The service must offer text-to-speech (/audio/speech).', set_voice_url: 'Service address', set_voice_key2: 'Service key', voice_own_note: 'The key goes only to this address.', voice_why_noroute: 'this service has no text-to-speech (/audio/speech)', set_voice_key: 'Google AI Studio key', set_voice_key_note: 'Its own key — it goes only to Google (generativelanguage.googleapis.com).', set_voice_model: 'TTS model:', set_voice_auto: 'Voice each line by itself', set_voice_narr: 'Narrator (the author\'s text):', voice_narr_off: 'Off — only the lines are voiced', set_voice_vol: 'Volume:', set_voice_pick: 'The scene model picks a voice for a new character (once)', set_voice_cast: 'Voices of the characters', voice_cast_none: 'No character has a voice yet. Open the novel, or pick one here.', voice_add: 'Give a voice to:', voice_test: 'Listen', voice_del: 'Forget this voice', voice_test_line: 'Good evening. I am glad you are here.', voice_btn: 'Voice this line', voice_stop: 'Stop', voice_nokey: 'The voice is not connected — choose where it comes from in Living Scene → Voice.', voice_fail: 'The voice did not come: {why}', voice_picked: '{name}: the voice «{voice}»', voice_why_key: 'the key was refused', voice_why_limit: 'the request limit is used up', voice_why_none: 'no sound in the answer', set_voice_ja: 'Japanese sound: lines are said in Japanese (the screen keeps your text; one more request per line)', set_voice_ja_narr: '…the storyteller too', voice_ja_fail: 'The line could not be put into Japanese — it is said as written.',
+        vp_aristocrat: 'Aristocrat-strategist', vp_butler: 'Demon butler', vp_captain: 'Stern captain', vp_prince: 'Prince', vp_tempter: 'Tempter', vp_sweet: 'Sweet', vp_queen: 'Queen', vp_tender: 'Tender', vp_fatale: 'Femme fatale', vp_lively: 'Lively', vp_narrator: 'Storyteller', vp_male: 'male', vp_female: 'female',
         set_header: 'RPG Living Scene', set_enable: 'Enable Living Scene',
-        set_lang: 'Language:', set_api: 'API Settings (side model)',
+        set_lang: 'Language:', set_api: 'Scene model — its own connection (reactions, roles, voice picks)',
         set_url: 'URL', set_key: 'API Key', set_model: 'Model', set_temp: 'AI temperature:',
         set_turn: 'Who speaks next',
         set_pass: 'Hand the turn to whoever is addressed',
@@ -30,10 +32,10 @@ const I18N = {
         set_pass_after: 'After my message',
         set_pass_between: 'Let characters answer each other',
         set_pass_chain: 'Replies in a row without me:',
-        set_pass_conf: 'Confidence needed (0–1):',
+        set_pass_conf: 'How sure it must be who was addressed (0–1):',
         set_pass_norepeat: 'Never the same character twice running',
-        set_pass_ask: 'Ask the side model when the text is unclear',
-        set_pass_solo: 'Ask them to speak only as themselves',
+        set_pass_ask: 'Unclear who was addressed — ask the scene model (one request)',
+        set_pass_solo: 'The one who answers speaks only for themselves, not for the others',
         set_pass_continue: 'Nobody new addressed → my current partner answers',
         set_pass_random: 'Still nobody → a random enabled member answers (muted ones never)',
         turn_picked: 'The turn goes to {name}',
@@ -46,19 +48,19 @@ const I18N = {
         turn_set_failed: 'Could not change it: {err}',
         turn_state_manual: 'Reply order: manual — the turn is ours to hand over.',
         turn_state_auto: 'Reply order: automatic — SillyTavern picks the speakers.',
-        set_logic: 'Scene logic',
-        set_chance: 'Reaction chance per message (%):',
-        set_max: 'Max AI reactions per message:',
-        set_cooldown: 'Per-character cooldown (messages):',
+        set_logic: 'Reaction bubbles',
+        set_chance: 'How often those present react with a bubble (%):',
+        set_max: 'Bubbles per message, at most:',
+        set_cooldown: 'After a bubble, that character is quiet for (messages):',
         set_thoughts: 'Allow 💭 thoughts (not only spoken lines)',
         set_chatter: 'Background whispers: two present characters may murmur to each other',
         set_chatter_chance: 'Whisper-exchange chance (%):',
         set_inject: 'Tell the main model about the bubbles (so you can reply to them)',
-        set_quote_reply: 'Quote the bubble in chat when replying to it',
+        set_quote_reply: 'Answering a bubble puts it in the chat first, as a quote',
         set_actions: 'Bubbles may include a small *action* beat',
         set_react_user: 'React to YOUR messages too',
         set_react_user_chance: 'Reaction chance for your messages (%):',
-        set_calls: 'Side-model calls this session:',
+        set_calls: 'Requests to the scene model this session:',
         roster_edit_title: 'Aliases & character note',
         meta_aliases_ph: 'Aliases, comma-separated (nickname, short name)…',
         meta_note_ph: 'Character note for the AI (voice, attitude)…',
@@ -82,7 +84,7 @@ const I18N = {
         set_off_right: 'Right bubbles: offset from message top (px):',
         set_parts_auto: 'Split every new reply by itself (off — only with the button)',
         set_parts_fold: 'Older replies as plain text with a “By roles” button (the last 3 stay in blocks)', parts_unfold: 'By roles',
-        set_parts_code: 'Rules first: the model is asked only about what the text does not show', set_parts_solo: 'Show a reply of one character as a block too (portrait and name)', parts_fix_hint: 'Right-click or hold a block to say whose it is.',
+        set_parts_code: 'Save requests: what the text itself shows (quotes, names) is sorted without the model', set_parts_solo: 'Show a reply of one character as a block too (portrait and name)', parts_fix_hint: 'Right-click or hold a block to say whose it is.',
         fix_title: 'Whose is this?', fix_narr: 'Narration', fix_new: 'Someone else…', fix_ph: 'Name', fix_ok: 'OK', fix_rename: 'Rename everywhere in this chat', fix_forget: 'Remove from the list',
         set_parts_style: 'Look of the blocks:', style_glass: 'Glass — small faces, light frames', style_ink: 'Ink — no frames, a coloured line', style_classic: 'As before — big faces',
         set_parts_anim: 'Text appears:', anim_none: 'at once', anim_fade: 'word by word, fading in', anim_type: 'word by word, typed',
@@ -98,7 +100,7 @@ const I18N = {
         hud_map: 'Map', hud_diary: 'Diary', hud_life: 'Life', hud_pack: 'Backpack', hud_gear: 'Gear', hud_shop: 'Vendors', hud_vitals: 'Vitals',
         got_title: 'Received', got_coins: '+{n} coins', novel_earlier: 'Earlier lines', novel_splitting: 'Sorting out who speaks…', novel_loot: 'Search the scene', novel_loot_busy: 'Searching…', novel_loot_spent: 'Already searched here', novel_place: 'Place', info_day_n: 'Day {n}',
         set_sec_novel: 'Novel', set_novel_btn: 'A ▶ button on each reply opens it in the novel', set_novel_open: 'Open the novel now', novel_btn: 'Play in the novel',
-        set_pass_toast: 'Say in a notice who gets the turn',
+        set_pass_toast: 'Show a small pop-up saying who answers next',
         set_mappres: 'Presence from RPG Map ("Who is where")',
         roster_map: '🗺 map', roster_map_hint: 'Placed by RPG Map: with you, or in another room. Your switch overrides it.',
         set_sec_compress: 'Long cards', set_compress: 'Long cards are condensed before they are sent (once, kept)', set_compress_over: 'Condense cards longer than (tokens):',
@@ -121,8 +123,10 @@ const I18N = {
         gen_fail: 'The scene stayed quiet (AI error).'
     },
     ru: {
+        set_sec_voice: 'Голос', set_voice_on: 'Озвучивать новеллу', set_voice_src: 'Откуда голос:', vsrc_google: 'Google AI Studio (свой ключ)', vsrc_scene: 'Как у модели сцены (NagaAI, OpenRouter…)', vsrc_own: 'Другой сервис в стиле OpenAI (адрес и ключ)', voice_scene_note: 'Голос просится там же, где работает модель сцены выше: {host}. Сервис должен уметь озвучку (/audio/speech).', set_voice_url: 'Адрес сервиса', set_voice_key2: 'Ключ сервиса', voice_own_note: 'Ключ уходит только на этот адрес.', voice_why_noroute: 'этот сервис не умеет озвучку (/audio/speech)', set_voice_key: 'Ключ Google AI Studio', set_voice_key_note: 'Свой ключ — уходит только в Google (generativelanguage.googleapis.com).', set_voice_model: 'Модель озвучки:', set_voice_auto: 'Озвучивать каждую строку сразу', set_voice_narr: 'Рассказчик (авторский текст):', voice_narr_off: 'Выключен — звучат только реплики', set_voice_vol: 'Громкость:', set_voice_pick: 'Голос новому персонажу подбирает модель (один раз)', set_voice_cast: 'Голоса персонажей', voice_cast_none: 'Голосов пока нет. Открой новеллу или выбери здесь.', voice_add: 'Дать голос:', voice_test: 'Прослушать', voice_del: 'Забыть голос', voice_test_line: 'Добрый вечер. Как хорошо, что ты здесь.', voice_btn: 'Озвучить строку', voice_stop: 'Стоп', voice_nokey: 'Голос не подключён — выбери, откуда он, в Живой сцене → Голос.', voice_fail: 'Голос не пришёл: {why}', voice_picked: '{name}: голос «{voice}»', voice_why_key: 'ключ не подошёл', voice_why_limit: 'исчерпан лимит запросов', voice_why_none: 'в ответе нет звука', set_voice_ja: 'Японский звук: реплики звучат по-японски (на экране твой текст; ещё один запрос на строку)', set_voice_ja_narr: '…и рассказчик тоже', voice_ja_fail: 'Не вышло перевести строку на японский — звучит как написано.',
+        vp_aristocrat: 'Аристократ-стратег', vp_butler: 'Демон-дворецкий', vp_captain: 'Суровый капитан', vp_prince: 'Принц', vp_tempter: 'Искуситель', vp_sweet: 'Милая', vp_queen: 'Королева', vp_tender: 'Нежная', vp_fatale: 'Роковая', vp_lively: 'Бойкая', vp_narrator: 'Рассказчик', vp_male: 'мужской', vp_female: 'женский',
         set_header: 'RPG Живая сцена', set_enable: 'Включить живую сцену',
-        set_lang: 'Язык:', set_api: 'Настройки API (боковая модель)',
+        set_lang: 'Язык:', set_api: 'Модель сцены — своё подключение (реакции, роли, подбор голосов)',
         set_url: 'URL', set_key: 'API-ключ', set_model: 'Модель', set_temp: 'Температура ИИ:',
         set_turn: 'Кто говорит следующим',
         set_pass: 'Передавать ход тому, к кому обратились',
@@ -130,10 +134,10 @@ const I18N = {
         set_pass_after: 'После моего сообщения',
         set_pass_between: 'Разрешить персонажам отвечать друг другу',
         set_pass_chain: 'Ответов подряд без меня:',
-        set_pass_conf: 'Нужная уверенность (0–1):',
+        set_pass_conf: 'Насколько точно должно быть ясно, к кому обратились (0–1):',
         set_pass_norepeat: 'Один и тот же не отвечает дважды подряд',
-        set_pass_ask: 'Спрашивать боковую модель, когда текст неясен',
-        set_pass_solo: 'Просить говорить только за себя',
+        set_pass_ask: 'Непонятно, к кому обратились, — спросить модель сцены (один запрос)',
+        set_pass_solo: 'Отвечающий говорит только за себя, не за других',
         set_pass_continue: 'Ни к кому новому не обратилась → отвечает тот, с кем говорю',
         set_pass_random: 'Всё равно никто → отвечает случайный из включённых (приглушённые никогда)',
         turn_picked: 'Ход переходит к {name}',
@@ -146,19 +150,19 @@ const I18N = {
         turn_set_failed: 'Не удалось переключить: {err}',
         turn_state_manual: 'Порядок ответа: вручную — ход можно передавать.',
         turn_state_auto: 'Порядок ответа: автоматический — говорящих выбирает Таверна.',
-        set_logic: 'Логика сцены',
-        set_chance: 'Шанс реакции на сообщение (%):',
-        set_max: 'Макс. ИИ-реакций на сообщение:',
-        set_cooldown: 'Перезарядка персонажа (сообщений):',
+        set_logic: 'Облачка реакций',
+        set_chance: 'Как часто присутствующие реагируют облачком (%):',
+        set_max: 'Облачков на одно сообщение, не больше:',
+        set_cooldown: 'После облачка персонаж молчит (сообщений):',
         set_thoughts: 'Разрешить 💭 мысли (не только реплики вслух)',
         set_chatter: 'Перешёптывания: двое присутствующих могут перекинуться парой фраз',
         set_chatter_chance: 'Шанс перешёптывания (%):',
         set_inject: 'Сообщать основной модели об облачках (чтобы им можно было отвечать)',
-        set_quote_reply: 'Дублировать реплику в чат при ответе на облачко',
+        set_quote_reply: 'Отвечая на облачко, сначала вставлять его в чат цитатой',
         set_actions: 'Облачка могут содержать маленькое *действие*',
         set_react_user: 'Реагировать и на ТВОИ сообщения',
         set_react_user_chance: 'Шанс реакции на твои сообщения (%):',
-        set_calls: 'Вызовов боковой модели за сессию:',
+        set_calls: 'Запросов к модели сцены за этот сеанс:',
         roster_edit_title: 'Алиасы и характер',
         meta_aliases_ph: 'Алиасы через запятую (прозвище, короткое имя)…',
         meta_note_ph: 'Заметка-характер для ИИ (голос, отношение)…',
@@ -182,7 +186,7 @@ const I18N = {
         set_off_right: 'Облачка справа: отступ от верха сообщения (px):',
         set_parts_auto: 'Разбивать каждый новый ответ сам (выкл. — только по кнопке)',
         set_parts_fold: 'Старые ответы — обычным текстом с кнопкой «По ролям» (последние 3 остаются блоками)', parts_unfold: 'По ролям',
-        set_parts_code: 'Сначала правила: модель спрашивается только о том, чего не видно из текста', set_parts_solo: 'Показывать блоком и ответ одного персонажа (портрет и имя)', parts_fix_hint: 'Правый клик или долгое нажатие по блоку — выбрать, чей он.',
+        set_parts_code: 'Экономить запросы: что видно из самого текста (кавычки, имена), разбирается без модели', set_parts_solo: 'Показывать блоком и ответ одного персонажа (портрет и имя)', parts_fix_hint: 'Правый клик или долгое нажатие по блоку — выбрать, чей он.',
         fix_title: 'Чьё это?', fix_narr: 'Повествование', fix_new: 'Кто-то другой…', fix_ph: 'Имя', fix_ok: 'OK', fix_rename: 'Переименовать во всём чате', fix_forget: 'Убрать из списка',
         set_parts_style: 'Вид блоков:', style_glass: 'Стекло — маленькие лица, лёгкие рамки', style_ink: 'Чернила — без рамок, цветная линия', style_classic: 'Как раньше — крупные лица',
         set_parts_anim: 'Появление текста:', anim_none: 'сразу', anim_fade: 'по словам, проявляясь', anim_type: 'по словам, как печать',
@@ -198,12 +202,12 @@ const I18N = {
         hud_map: 'Карта', hud_diary: 'Дневник', hud_life: 'Жизнь', hud_pack: 'Рюкзак', hud_gear: 'Экипировка', hud_shop: 'Вендоры', hud_vitals: 'Состояние',
         got_title: 'Получено', got_coins: '+{n} {coins}', novel_earlier: 'Раньше', novel_splitting: 'Разбираю, кто говорит…', novel_loot: 'Обыскать сцену', novel_loot_busy: 'Ищу…', novel_loot_spent: 'Здесь уже искали', novel_place: 'Место', info_day_n: 'День {n}',
         set_sec_novel: 'Новелла', set_novel_btn: 'Кнопка ▶ на каждом ответе открывает его в новелле', set_novel_open: 'Открыть новеллу сейчас', novel_btn: 'Играть в новелле',
-        set_pass_toast: 'Сообщать уведомлением, к кому перешёл ход',
+        set_pass_toast: 'Показывать всплывающую подсказку, кто отвечает следующим',
         set_mappres: 'Присутствие по карте («Кто где»)',
         roster_map: '🗺 карта', roster_map_hint: 'Решает RPG Map: с тобой или в другой комнате. Твой переключатель главнее.',
         set_sec_compress: 'Длинные карточки', set_compress: 'Длинные карточки сжимаются перед отправкой (один раз, запоминается)', set_compress_over: 'Сжимать карточки длиннее (токенов):',
         set_faces: 'Разбивать ответы по ролям', set_sec_cast: 'Кто в сцене', set_sec_roles: 'Ответы по ролям',
-        set_faces_hint: 'Реплики и действия каждого — в своём блоке, с портретом. Один запрос к боковой модели на ответ. Для старых сообщений — кнопка в меню сообщения.',
+        set_faces_hint: 'Реплики и действия каждого — в своём блоке, с портретом. Один запрос к модели сцены на ответ. Для старых сообщений — кнопка в меню сообщения.',
         parts_btn: 'Разбить по ролям', parts_plain: 'Показать обычным текстом', parts_compact: 'Только реплики', parts_full: 'Реплики и действия', parts_failed: 'Не получилось разбить этот ответ.', parts_one: 'Здесь нечего разбивать.', scene_btn: 'Показать сценой', scene_log: 'Журнал', scene_close: 'Закрыть', scene_end: 'Конец ответа', scene_hint: 'Клик, пробел или → — дальше · ← — назад · Esc — закрыть', cg_make: 'Нарисовать этот момент (Character Lens)', cg_draw_now: 'Нарисовать момент на экране', cg_memories: 'Воспоминания', cg_count: 'сцен: {n}', cg_close: 'Закрыть', cg_open: 'Открыть сцену', cg_del: 'Удалить сцену', cg_del_sure: 'Нажми ещё раз — удалится', cg_none: 'Сцен пока нет. В поворотный момент новелла нарисует её сама — или нажми на фотоаппарат.', cg_drawing: 'Character Lens рисует этот момент…', set_cg_auto: 'CG на весь экран в поворотные моменты (рисует Character Lens)', novel_menu: 'Режим новеллы', novel_exit: 'Вернуться в чат', novel_say: 'Твоя реплика…', novel_send: 'Отправить', novel_prev: 'Предыдущая версия', novel_next: 'Другая версия', novel_regen: 'Перегенерировать', novel_stop: 'Остановить', novel_busy: 'Дождись, пока ответ допишется.', novel_wait: 'Ответ пишется…', novel_hint: 'Клик или пробел — дальше · ← — назад · Enter — отправить · Esc — в чат', novel_return: 'Вернуться к персонажу', novel_ask: 'Предложить варианты', novel_empty: 'Напиши первую реплику внизу.',
         set_autonpc: 'Показывать NPC из дневника в списке сцены',
         set_autonpc_hint: 'Они появляются в списке, чтобы их можно было впустить кнопкой «+» или переключателем. Одного упоминания мало — неприглашённый NPC молчит.',
@@ -383,7 +387,15 @@ function loadSettings() {
         passToast: false,    // a notice saying who gets the turn
         compress: true,      // long cards are condensed once before they go to the side model
         compressOver: 400,   // …longer than this many tokens
-        briefs: {}           // the condensed cards, kept by card and text
+        briefs: {},          // the condensed cards, kept by card and text
+        /* (1.10.0) THE VOICE: Gemini TTS reads the novel — each character in their own voice, the author's
+           text in the narrator's. A voice belongs to the character, in every chat. */
+        voiceOn: false, voiceKey: '', voiceModel: 'gemini-3.8-flash-tts', voiceAuto: false,
+        voiceNarr: 'narrator', voiceVol: 0.9, voicePick: true, voices: {}, voiceShape: '',
+        voiceJa: false, voiceJaNarr: false,  // (1.10.1) the lines voiced in Japanese
+        /* (1.10.2) where the voice comes from: 'google' (a Google AI Studio key), 'scene' (the scene's own
+           connection above — NagaAI, OpenRouter…, its /audio/speech) or 'own' (any OpenAI-style address and key) */
+        voiceSrc: 'google', voiceUrl: '', voiceKey2: '', voiceModelOai: 'gpt-4o-mini-tts'
     };
     settings = Object.assign({}, defaults, extension_settings[MODULE_NAME]);
     // heal NaN/garbage from empty number inputs
@@ -410,6 +422,16 @@ function loadSettings() {
     if (!Number.isFinite(settings.temperature)) settings.temperature = defaults.temperature;
     if (!Number.isFinite(settings.passChain)) settings.passChain = defaults.passChain;
     if (!Number.isFinite(settings.passConfidence)) settings.passConfidence = defaults.passConfidence;
+    if (!settings.voices || typeof settings.voices !== 'object' || Array.isArray(settings.voices)) settings.voices = {};
+    for (const k of Object.keys(settings.voices)) if (k === '__proto__' || k === 'constructor' || k === 'prototype' || !VOICE_BY_ID[settings.voices[k]]) delete settings.voices[k];
+    if (settings.voiceNarr !== 'off' && !VOICE_BY_ID[settings.voiceNarr]) settings.voiceNarr = defaults.voiceNarr;
+    if (!['google', 'scene', 'own'].includes(settings.voiceSrc)) settings.voiceSrc = defaults.voiceSrc;
+    if (!settings.voiceNames || typeof settings.voiceNames !== 'object' || Array.isArray(settings.voiceNames)) settings.voiceNames = {};
+    for (const k of Object.keys(settings.voiceNames)) if (k === '__proto__' || k === 'constructor' || k === 'prototype' || typeof settings.voiceNames[k] !== 'string') delete settings.voiceNames[k];
+    if (typeof settings.voiceModelOai !== 'string' || !/^[\w.\-\/:]{2,100}$/.test(settings.voiceModelOai.trim())) settings.voiceModelOai = defaults.voiceModelOai;
+    if (!Number.isFinite(settings.voiceVol)) settings.voiceVol = defaults.voiceVol;
+    settings.voiceVol = Math.max(0, Math.min(1, settings.voiceVol));
+    if (typeof settings.voiceModel !== 'string' || !/^[\w.\-]{3,80}$/.test(settings.voiceModel.trim())) settings.voiceModel = defaults.voiceModel;
 }
 function saveSettings() {
     extension_settings[MODULE_NAME] = settings;
@@ -2336,6 +2358,322 @@ function renderRoster() {
 /* ============================================================
    SETTINGS DRAWER
    ============================================================ */
+/* ============================================================
+   (1.10.0) THE VOICE — Gemini TTS reads the novel.
+   Ten voices for a visual novel (five male, five female) and a storyteller: each a Gemini voice and
+   the manner it is read in. A character keeps one voice in every chat — picked once by the side model
+   from the card (or by hand), changed or forgotten in the settings. Lines are spoken in the speaker's
+   voice; the author's text in the storyteller's, unless that is off. A line once voiced is kept for
+   this session and costs nothing to hear again. The key goes to Google only.
+   ============================================================ */
+const VOICE_PRESETS = [
+    { id: 'aristocrat', oai: 'ash', g: 'm', voice: 'Algieba', kind: 'refined aristocratic strategist', style: 'soft-spoken and refined, calm velvety low voice, measured pace, a polite smile you can hear, quietly dangerous intelligence' },
+    { id: 'butler', oai: 'onyx', g: 'm', voice: 'Charon', kind: 'impeccable demon butler', style: 'impeccably courteous butler, smooth deep baritone, silky and unhurried, faint amused menace beneath the politeness' },
+    { id: 'captain', oai: 'echo', g: 'm', voice: 'Alnilam', kind: 'stern cold captain', style: 'curt and cold, low flat voice, clipped short phrases, barely hidden irritation, no warmth, never raises his voice' },
+    { id: 'prince', oai: 'verse', g: 'm', voice: 'Iapetus', kind: 'warm devoted prince', style: 'warm and devoted, clear gentle tenor, sincere and tender, slightly breathless when moved' },
+    { id: 'tempter', oai: 'ballad', g: 'm', voice: 'Puck', kind: 'playful teasing tempter', style: 'playful and teasing, flirtatious, relaxed and amused, a soft laugh in the voice' },
+    { id: 'sweet', oai: 'shimmer', g: 'f', voice: 'Leda', kind: 'sweet shy girl', style: 'sweet and soft, cheerful but a little shy, gentle and bright' },
+    { id: 'queen', oai: 'sage', g: 'f', voice: 'Kore', kind: 'regal commanding queen', style: 'regal and commanding, cool and unhurried, every word final, quiet authority' },
+    { id: 'tender', oai: 'nova', g: 'f', voice: 'Vindemiatrix', kind: 'tender caring woman', style: 'tender and quiet, warm and caring, soothing, close to a whisper' },
+    { id: 'fatale', oai: 'coral', g: 'f', voice: 'Despina', kind: 'sultry femme fatale', style: 'sultry and confident, low and slow, teasing, savouring every word' },
+    { id: 'lively', oai: 'alloy', g: 'f', voice: 'Laomedeia', kind: 'lively witty girl', style: 'bright and spirited, quick and witty, full of energy' },
+    { id: 'narrator', oai: 'fable', g: 'n', voice: 'Schedar', kind: 'storyteller', style: 'a calm storyteller, even and warm, unhurried, clear', narr: true },
+];
+const VOICE_BY_ID = Object.fromEntries(VOICE_PRESETS.map(v => [v.id, v]));
+const VOICE_CAST = VOICE_PRESETS.filter(v => !v.narr);
+const VOICE_PICK_PROMPT = `You cast voices for a visual novel. Read the character and pick the one voice that fits them best.
+Character: {NAME}
+{CARD}
+Voices:
+{LIST}
+Answer with the voice id only.`;
+const voiceKeyOf = name => String(name || '').trim().toLowerCase().slice(0, 80);
+const voiceLabel = id => t('vp_' + id);
+// the name as written, for the list in the settings (the key is lower-case)
+function voiceNameKeep(key, name) { if (!settings.voiceNames || typeof settings.voiceNames !== 'object') settings.voiceNames = {}; if (key && name && !['__proto__', 'constructor', 'prototype'].includes(key)) settings.voiceNames[key] = String(name).slice(0, 80); }
+const voiceAudio = new Map();          // what was voiced this session: key → object URL (newest last)
+const VOICE_KEEP = 80;
+let voicePlayer = null, voiceRun = 0, voicePicking = new Map();
+function voiceConn() {
+    if (settings.voiceSrc === 'scene') return { url: apiUrl(), key: apiKey(), model: String(settings.voiceModelOai || '').trim() };
+    if (settings.voiceSrc === 'own') { const u = normalizeBase(String(settings.voiceUrl || '').trim()); return { url: u, key: String(settings.voiceKey2 || '').trim() || (u && isLocalEndpoint(u) ? 'local' : ''), model: String(settings.voiceModelOai || '').trim() }; }
+    return { url: 'google', key: String(settings.voiceKey || '').trim(), model: String(settings.voiceModel || '').trim() };
+}
+function voiceReady() { const c = voiceConn(); return !!(settings.voiceOn && c.key && c.url && c.model); }
+// the words alone: no markup, no asterisks, no quotation marks around the whole line
+function voiceText(x) {
+    return String(x || '').replace(/<[^>]*>/g, ' ').replace(/[*_~`#]+/g, '').replace(/\s+/g, ' ').trim()
+        .replace(/^[«"“„']+|[»"”']+$/g, '').trim().slice(0, 1200);
+}
+// the card's own words, for the side model to judge the voice by
+function voiceCardText(name) {
+    try {
+        const c = (getContext().characters || characters || []).find(x => x && x.name === name);
+        if (!c) return '';
+        return [c.description, c.personality].map(x => String(x || '').trim()).filter(Boolean).join('\n').slice(0, 1500);
+    } catch (e) { return ''; }
+}
+async function voicePick(name) {
+    const key = voiceKeyOf(name);
+    if (!key) return null;
+    if (VOICE_BY_ID[settings.voices[key]]) return settings.voices[key];
+    if (!settings.voicePick || !apiKey()) return null;
+    if (voicePicking.has(key)) return voicePicking.get(key);
+    const job = (async () => {
+        const sys = VOICE_PICK_PROMPT.replace('{NAME}', String(name).slice(0, 80)).replace('{CARD}', voiceCardText(name))
+            .replace('{LIST}', VOICE_CAST.map(v => `${v.id} — ${v.g === 'm' ? 'male' : 'female'}, ${v.kind}`).join('\n'));
+        let raw = '';
+        try { const v = await callAI(sys, 'The voice id:', 30000, 60); raw = v.__raw || JSON.stringify(v); }
+        catch (e) { raw = String((e && e.raw) || ''); }
+        const low = raw.toLowerCase();
+        const hit = VOICE_CAST.find(v => new RegExp(`\\b${v.id}\\b`).test(low));
+        if (!hit) return null;
+        settings.voices[key] = hit.id; voiceNameKeep(key, name); saveSettings();
+        toastr.info(t('voice_picked', { name, voice: voiceLabel(hit.id) }));
+        paintVoiceCast();
+        return hit.id;
+    })().finally(() => voicePicking.delete(key));
+    voicePicking.set(key, job);
+    return job;
+}
+// a little WAV header for raw 16-bit PCM (older TTS models answer with bare samples)
+function pcmToWav(bytes, rate) {
+    const h = new ArrayBuffer(44), d = new DataView(h);
+    const w = (o, s1) => { for (let i = 0; i < s1.length; i++) d.setUint8(o + i, s1.charCodeAt(i)); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + bytes.length, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true);
+    d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true);
+    d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, bytes.length, true);
+    return new Blob([h, bytes], { type: 'audio/wav' });
+}
+/* (1.10.2) an OpenAI-style service: POST /audio/speech — the manner as «instructions» (gpt-4o-mini-tts and
+   its kin read it), the voice by the model's family (a Gemini model behind the service: its own voices). */
+async function ttsOai(text, preset, signal) {
+    const c = voiceConn();
+    const gem = /gemini/i.test(c.model);
+    const body = { model: c.model, input: text, voice: gem ? preset.voice : preset.oai, instructions: preset.style, response_format: 'mp3' };
+    const send = b => fetch(c.url.replace(/\/+$/, '') + '/audio/speech', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${c.key}` }, body: JSON.stringify(b) });
+    let res = await send(body);
+    if (res.status === 400 || res.status === 422) {
+        let txt = ''; try { txt = await res.clone().text(); } catch (e) { /* none */ }
+        if (/instructions|response_format/i.test(txt)) { delete body.instructions; delete body.response_format; res = await send(body); }
+    }
+    if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? t('voice_why_key') : res.status === 429 ? t('voice_why_limit') : res.status === 404 || res.status === 405 ? t('voice_why_noroute') : `HTTP ${res.status}`);
+    const type = String(res.headers.get('content-type') || '');
+    if (/json/i.test(type)) {
+        const j = await res.json();
+        const b64 = j && (j.audio || j.data || (j.audio_data) || (Array.isArray(j.data) && j.data[0] && (j.data[0].b64_json || j.data[0].audio)));
+        if (typeof b64 !== 'string' || !b64) throw new Error(t('voice_why_none'));
+        const raw = b64.replace(/^data:[^,]*,/, ''), bin = atob(raw), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: 'audio/mpeg' });
+    }
+    const buf = await res.arrayBuffer();
+    if (!buf.byteLength) throw new Error(t('voice_why_none'));
+    return new Blob([buf], { type: /audio\//i.test(type) ? type.split(';')[0] : 'audio/mpeg' });
+}
+async function ttsRequest(text, preset, signal) {
+    if (settings.voiceSrc === 'scene' || settings.voiceSrc === 'own') return ttsOai(text, preset, signal);
+    const model = String(settings.voiceModel || '').trim() || 'gemini-3.8-flash-tts';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    // two shapes: the newer one (the manner beside the text, the voice by name) and the older one
+    // (the manner said before the text, prebuiltVoiceConfig); the one that works is remembered
+    const shapes = settings.voiceShape === 'old' ? ['old', 'new'] : ['new', 'old'];
+    let last = '';
+    for (const shape of shapes) {
+        const part = shape === 'new' ? { text, speech_metadata: { style: preset.style } } : { text: `Say it like this — ${preset.style}: ${text}` };
+        const voiceConfig = shape === 'new' ? { voice: preset.voice } : { prebuiltVoiceConfig: { voiceName: preset.voice } };
+        const res = await fetch(url, {
+            method: 'POST', signal,
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(settings.voiceKey || '').trim() },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [part] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig } } }),
+        });
+        if (res.status === 400) { last = 'HTTP 400'; continue; }       // the other shape
+        if (!res.ok) throw new Error(res.status === 403 || res.status === 401 ? t('voice_why_key') : res.status === 429 ? t('voice_why_limit') : `HTTP ${res.status}`);
+        const data = await res.json();
+        const inl = ((((data.candidates || [])[0] || {}).content || {}).parts || []).map(p0 => p0.inlineData || p0.inline_data).find(x => x && x.data);
+        if (!inl) throw new Error(t('voice_why_none'));
+        const bin = atob(inl.data), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const mime = String(inl.mimeType || inl.mime_type || '');
+        if (settings.voiceShape !== shape) { settings.voiceShape = shape; saveSettings(); }
+        if (/wav/i.test(mime) || (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46)) return new Blob([bytes], { type: 'audio/wav' });
+        const rate = parseInt((mime.match(/rate=(\d+)/) || [])[1], 10) || 24000;
+        return pcmToWav(bytes, rate);
+    }
+    throw new Error(last || t('voice_why_none'));
+}
+async function voiceClip(text, presetId, signal) {
+    const preset = VOICE_BY_ID[presetId];
+    if (!preset || !text) return null;
+    const key = `${settings.voiceSrc}|${voiceConn().model}|${preset.id}|${text}`;
+    if (voiceAudio.has(key)) { const u = voiceAudio.get(key); voiceAudio.delete(key); voiceAudio.set(key, u); return u; }
+    const blob = await ttsRequest(text, preset, signal);
+    const u = URL.createObjectURL(blob);
+    voiceAudio.set(key, u);
+    while (voiceAudio.size > VOICE_KEEP) { const [k0, u0] = voiceAudio.entries().next().value; voiceAudio.delete(k0); try { URL.revokeObjectURL(u0); } catch (e) { /* gone */ } }
+    return u;
+}
+function voiceStop() {
+    voiceRun++;
+    if (voicePlayer) { try { voicePlayer.ctl && voicePlayer.ctl.abort(); voicePlayer.audio.pause(); } catch (e) { /* nothing playing */ } }
+    voicePlayer = null;
+    document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'idle' } }));
+}
+// the pieces of a novel step and whose voice reads each: lines → the speaker, the author's text → the storyteller
+/* (1.10.1) JAPANESE SOUND: before it is voiced a line is put into spoken Japanese by the side model (one
+   short request per line, kept with the message so it is never asked twice); the screen keeps the text as
+   it was. The storyteller follows only when asked to. */
+const VOICE_JA_PROMPT = `Translate the line into natural spoken Japanese, the way this character would say it in an anime. Keep the meaning, the feeling and the manner: {MANNER}. Names stay names, written in katakana. Only the line itself, nothing added.
+Reply as JSON: {"ja": "the Japanese line"}`;
+let voiceJaWarned = 0;
+async function voiceJa(text, presetId, mid) {
+    const m = Number.isInteger(mid) ? (getContext().chat || [])[mid] : null;
+    const h = partsHash(text);
+    const kept = m && m.extra && m.extra.rls_ja && typeof m.extra.rls_ja[h] === 'string' ? m.extra.rls_ja[h] : '';
+    if (kept) return kept;
+    if (!apiKey()) return '';
+    const preset = VOICE_BY_ID[presetId] || VOICE_BY_ID.narrator;
+    try {
+        const v = await callAI(VOICE_JA_PROMPT.replace('{MANNER}', preset.style), text, 30000, 600);
+        const ja = String((v && (v.ja ?? v.japanese ?? v.line)) || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1200);
+        if (!ja || !/[\u3040-\u30ff\u3400-\u9fff]/.test(ja)) return '';
+        if (m) {
+            if (!m.extra || typeof m.extra !== 'object') m.extra = {};
+            if (!m.extra.rls_ja || typeof m.extra.rls_ja !== 'object') m.extra.rls_ja = {};
+            const keys = Object.keys(m.extra.rls_ja); if (keys.length > 40) delete m.extra.rls_ja[keys[0]];
+            m.extra.rls_ja[h] = ja; saveChatDebounced();
+        }
+        return ja;
+    } catch (e) {
+        console.warn('[Living Scene] voice: Japanese', e && e.message);
+        if (Date.now() - voiceJaWarned > 60000) { voiceJaWarned = Date.now(); toastr.warning(t('voice_ja_fail')); }
+        return '';
+    }
+}
+// the pieces of a novel step and whose voice reads each: lines → the speaker, the author's text → the storyteller
+async function voiceSegments(st0) {
+    if (!st0 || st0.user) return [];
+    const narr = settings.voiceNarr !== 'off' ? settings.voiceNarr : '';
+    let out = [];
+    if (st0.who === '-') {
+        const tx = voiceText(st0.parts.map(x => x.text).join(' '));
+        if (narr && tx) out.push({ text: tx, v: narr, line: false });
+    } else {
+        const v = (await voicePick(st0.who)) || settings.voices[voiceKeyOf(st0.who)] || '';
+        for (const x of st0.parts) {
+            const tx = voiceText(x.text);
+            if (!tx) continue;
+            if (x.say) { if (v) out.push({ text: tx, v, line: true }); else if (narr) out.push({ text: tx, v: narr, line: true }); }
+            else if (narr) out.push({ text: tx, v: narr, line: false });
+        }
+    }
+    // neighbouring pieces in one voice go as one request
+    out = out.reduce((a, x) => { const l = a[a.length - 1]; if (l && l.v === x.v && l.line === x.line) l.text += ' ' + x.text; else a.push({ ...x }); return a; }, []);
+    if (settings.voiceJa) {
+        for (const x of out) {
+            if (!x.line && !settings.voiceJaNarr) continue;
+            const ja = await voiceJa(x.text, x.v, st0.mid);
+            if (ja) x.text = ja;
+        }
+    }
+    return out;
+}
+function voiceCanSpeak(st0) {
+    if (!voiceReady() || !st0 || st0.user) return false;
+    if (st0.who === '-') return settings.voiceNarr !== 'off';
+    return true;
+}
+async function voiceSpeak(st0) {
+    voiceStop();
+    if (!voiceCanSpeak(st0)) return;
+    const run = voiceRun;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'load' } }));
+    try {
+        const segs = await voiceSegments(st0);
+        if (run !== voiceRun) return;
+        if (!segs.length) { document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'idle' } })); return; }
+        // the first piece is asked for at once, the next while the one before plays
+        let next = voiceClip(segs[0].text, segs[0].v, ctl && ctl.signal);
+        for (let i = 0; i < segs.length; i++) {
+            const u = await next;
+            if (run !== voiceRun) return;
+            if (i + 1 < segs.length) { next = voiceClip(segs[i + 1].text, segs[i + 1].v, ctl && ctl.signal); next.catch(() => { }); }
+            if (!u) continue;
+            const audio = new Audio(u);
+            audio.volume = settings.voiceVol;
+            voicePlayer = { audio, ctl };
+            document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'play' } }));
+            await new Promise(res => { audio.onended = res; audio.onerror = res; audio.onpause = res; audio.play().catch(res); });
+            if (run !== voiceRun) return;
+        }
+        document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'idle' } }));
+    } catch (e) {
+        if (run !== voiceRun || (e && e.name === 'AbortError')) return;
+        console.warn('[Living Scene] voice:', e && e.message);
+        toastr.warning(t('voice_fail', { why: String(e && e.message || e).slice(0, 80) }));
+        document.dispatchEvent(new CustomEvent('rls:voice', { detail: { state: 'idle' } }));
+    }
+}
+// a sample in a voice, from the settings
+async function voiceTest(id) {
+    if (!voiceConn().key || !voiceConn().url) { toastr.warning(t('voice_nokey')); return; }
+    voiceStop();
+    const run = voiceRun;
+    try {
+        const u = await voiceClip(t('voice_test_line'), id);
+        if (run !== voiceRun || !u) return;
+        const audio = new Audio(u); audio.volume = settings.voiceVol; voicePlayer = { audio, ctl: null }; audio.play().catch(() => { });
+    } catch (e) { toastr.warning(t('voice_fail', { why: String(e && e.message || e).slice(0, 80) })); }
+}
+// the characters' voices in the settings: everyone who has one, and those of this chat to give one to
+function voiceChatNames() {
+    try {
+        const ctx = getContext();
+        if (selected_group) {
+            const g = (groups || []).find(x => x.id === selected_group);
+            return g ? g.members.map(av => ((ctx.characters || []).find(c => c.avatar === av) || {}).name).filter(Boolean) : [];
+        }
+        const c = (ctx.characters || [])[ctx.characterId];
+        return c && c.name ? [c.name] : [];
+    } catch (e) { return []; }
+}
+function voiceOptions(sel, withOff) {
+    const grp = (g, lab) => `<optgroup label="${escapeHtml(lab)}">${VOICE_PRESETS.filter(v => v.g === g).map(v => `<option value="${v.id}"${v.id === sel ? ' selected' : ''}>${escapeHtml(voiceLabel(v.id))}</option>`).join('')}</optgroup>`;
+    return (withOff ? `<option value="off"${sel === 'off' ? ' selected' : ''}>${escapeHtml(t('voice_narr_off'))}</option>` : '')
+        + grp('n', voiceLabel('narrator')) + grp('f', t('vp_female')) + grp('m', t('vp_male'));
+}
+function paintVoiceCast() {
+    const box = document.getElementById('rls-voice-cast');
+    if (!box) return;
+    const names = new Map();
+    for (const k of Object.keys(settings.voices)) names.set(k, (settings.voiceNames && settings.voiceNames[k]) || k);
+    for (const n of voiceChatNames()) names.set(voiceKeyOf(n), n);
+    const rows = [...names.entries()].filter(([k]) => VOICE_BY_ID[settings.voices[k]]);
+    const free = [...names.entries()].filter(([k]) => !VOICE_BY_ID[settings.voices[k]]);
+    box.innerHTML = (rows.length ? rows.map(([k, n]) => `<div class="rls-voice-row" data-k="${escapeHtml(k)}"><span class="rls-voice-name">${escapeHtml(n)}</span><select class="text_pole rls-voice-sel" aria-label="${escapeHtml(n)}">${voiceOptions(settings.voices[k], false)}</select><button type="button" class="menu_button rls-voice-test" title="${escapeHtml(t('voice_test'))}" aria-label="${escapeHtml(t('voice_test'))}"><i class="fa-solid fa-play"></i></button><button type="button" class="menu_button rls-voice-del" title="${escapeHtml(t('voice_del'))}" aria-label="${escapeHtml(t('voice_del'))}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')
+        : `<div class="rls-hint">${escapeHtml(t('voice_cast_none'))}</div>`)
+        + (free.length ? `<div class="rls-row stack"><label for="rls-voice-addwho">${escapeHtml(t('voice_add'))}</label><span class="rls-voice-add"><select id="rls-voice-addwho" class="text_pole">${free.map(([k, n]) => `<option value="${escapeHtml(k)}">${escapeHtml(n)}</option>`).join('')}</select><select id="rls-voice-addvoice" class="text_pole">${voiceOptions('', false)}</select><button type="button" class="menu_button rls-voice-addgo"><i class="fa-solid fa-plus"></i></button></span></div>` : '');
+}
+function bindVoiceCast() {
+    const box = document.getElementById('rls-voice-cast');
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = '1';
+    box.addEventListener('change', e => {
+        const row = e.target.closest('.rls-voice-row');
+        if (row && e.target.classList.contains('rls-voice-sel')) { const v = e.target.value; if (VOICE_BY_ID[v]) { settings.voices[row.dataset.k] = v; saveSettings(); } }
+    });
+    box.addEventListener('click', e => {
+        const row = e.target.closest('.rls-voice-row');
+        if (row && e.target.closest('.rls-voice-test')) voiceTest(settings.voices[row.dataset.k]);
+        else if (row && e.target.closest('.rls-voice-del')) { delete settings.voices[row.dataset.k]; if (settings.voiceNames) delete settings.voiceNames[row.dataset.k]; saveSettings(); paintVoiceCast(); }
+        else if (e.target.closest('.rls-voice-addgo')) {
+            const k = String(document.getElementById('rls-voice-addwho').value || ''), v = document.getElementById('rls-voice-addvoice').value;
+            if (k && VOICE_BY_ID[v] && !['__proto__', 'constructor', 'prototype'].includes(k)) { settings.voices[k] = v; const sel = document.getElementById('rls-voice-addwho'); voiceNameKeep(k, sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : k); saveSettings(); paintVoiceCast(); }
+        }
+    });
+}
+
 function settingsHtml() {
     // open groups in frames, as the Map and Character Lens have them
     const sub = (title, body) => `
@@ -2430,6 +2768,31 @@ function settingsHtml() {
                 <div class="rls-row stack"><label for="rls-novel-fight">${t('set_novel_fight')}</label><select id="rls-novel-fight" class="text_pole"><option value="combat">${t('fight_combat')}</option><option value="always">${t('fight_always')}</option><option value="off">${t('fight_off')}</option></select></div>
                 <div class="rls-row stack rls-fight-more"><label>${t('fight_show')}</label><div class="rls-checks">${['hp', 'food', 'fatigue', 'mana'].map(k => `<label class="checkbox_label"><input type="checkbox" id="rls-novel-fshow-${k}" class="rls-novel-fshow" data-k="${k}"> ${t('fight_' + k)}</label>`).join('')}</div></div>
                 <input type="button" id="rls-novel-open" class="menu_button" value="${t('set_novel_open')}">`)}
+            ${sub(`🎙 ${t('set_sec_voice')}`, `
+                <label class="checkbox_label"><input type="checkbox" id="rls-voice-on"> ${t('set_voice_on')}</label>
+                <div class="rls-row stack"><label for="rls-voice-src">${t('set_voice_src')}</label><select id="rls-voice-src" class="text_pole"><option value="scene">${t('vsrc_scene')}</option><option value="google">${t('vsrc_google')}</option><option value="own">${t('vsrc_own')}</option></select></div>
+                <div class="rls-vsrc" data-src="google">
+                    <div class="rls-row stack"><label for="rls-voice-key">${t('set_voice_key')}</label><input type="password" id="rls-voice-key" class="text_pole" autocomplete="off" maxlength="200"></div>
+                    <small class="rls-hint">${t('set_voice_key_note')}</small>
+                    <div class="rls-row stack"><label for="rls-voice-model">${t('set_voice_model')}</label><input type="text" id="rls-voice-model" class="text_pole" list="rls-voice-models" maxlength="80"><datalist id="rls-voice-models"><option value="gemini-3.8-flash-tts"></option><option value="gemini-3.8-flash-lite-tts"></option><option value="gemini-2.5-flash-preview-tts"></option><option value="gemini-2.5-pro-preview-tts"></option></datalist></div>
+                </div>
+                <div class="rls-vsrc" data-src="scene"><small class="rls-hint" id="rls-voice-scene-note"></small></div>
+                <div class="rls-vsrc" data-src="own">
+                    <div class="rls-row stack"><label for="rls-voice-url">${t('set_voice_url')}</label><input type="text" id="rls-voice-url" class="text_pole" maxlength="200" placeholder="https://api.example.com/v1"></div>
+                    <div class="rls-row stack"><label for="rls-voice-key2">${t('set_voice_key2')}</label><input type="password" id="rls-voice-key2" class="text_pole" autocomplete="off" maxlength="200"></div>
+                    <small class="rls-hint">${t('voice_own_note')}</small>
+                </div>
+                <div class="rls-vsrc" data-src="scene own">
+                    <div class="rls-row stack"><label for="rls-voice-model-oai">${t('set_voice_model')}</label><input type="text" id="rls-voice-model-oai" class="text_pole" list="rls-voice-models-oai" maxlength="100"><datalist id="rls-voice-models-oai"><option value="gpt-4o-mini-tts"></option><option value="tts-1"></option><option value="tts-1-hd"></option><option value="gemini-2.5-flash-preview-tts"></option></datalist></div>
+                </div>
+                <label class="checkbox_label"><input type="checkbox" id="rls-voice-auto"> ${t('set_voice_auto')}</label>
+                <div class="rls-row stack"><label for="rls-voice-narr">${t('set_voice_narr')}</label><span class="rls-voice-add"><select id="rls-voice-narr" class="text_pole"></select><button type="button" class="menu_button" id="rls-voice-narrtest" title="${escapeHtml(t('voice_test'))}" aria-label="${escapeHtml(t('voice_test'))}"><i class="fa-solid fa-play"></i></button></span></div>
+                <div class="rls-row stack rls-voice-volrow"><label for="rls-voice-vol">${t('set_voice_vol')}</label><input type="range" id="rls-voice-vol" min="0" max="1" step="0.05"></div>
+                <label class="checkbox_label"><input type="checkbox" id="rls-voice-ja"> ${t('set_voice_ja')}</label>
+                <label class="checkbox_label rls-voice-sub"><input type="checkbox" id="rls-voice-ja-narr"> ${t('set_voice_ja_narr')}</label>
+                <label class="checkbox_label"><input type="checkbox" id="rls-voice-pick"> ${t('set_voice_pick')}</label>
+                <div class="rls-minihead">${t('set_voice_cast')}</div>
+                <div id="rls-voice-cast" class="rls-voice-cast"></div>`)}
             ${sub(`🗜 ${t('set_sec_compress')}`, `
                 <label class="checkbox_label"><input type="checkbox" id="rls-compress"> ${t('set_compress')}</label>
                 ${num(t('set_compress_over'), 'rls-compress-over', 'min="100" max="4000" step="50"')}`)}
@@ -2468,6 +2831,31 @@ function setupUI() {
     $('#rls-max').val(settings.maxBarks).on('change', function () { settings.maxBarks = Math.max(1, Math.min(4, parseInt($(this).val()) || 2)); $(this).val(settings.maxBarks); saveSettings(); });
     $('#rls-cd').val(settings.cooldown).on('change', function () { settings.cooldown = Math.max(0, parseInt($(this).val()) || 0); $(this).val(settings.cooldown); saveSettings(); });
     $('#rls-calls-n').text(apiCallCount);
+    // (1.10.0) the voice
+    $('#rls-voice-on').prop('checked', !!settings.voiceOn).on('change', function () { settings.voiceOn = this.checked; saveSettings(); if (!this.checked) voiceStop(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    const vsrcShow = () => {
+        $('.rls-settings .rls-vsrc').each(function () { $(this).toggle(String($(this).data('src')).split(' ').includes(settings.voiceSrc)); });
+        let host = ''; try { host = new URL(apiUrl()).host; } catch (e) { host = ''; }
+        $('#rls-voice-scene-note').text(t('voice_scene_note', { host: host || '—' }));
+    };
+    $('#rls-voice-src').val(settings.voiceSrc).on('change', function () { const v = $(this).val(); settings.voiceSrc = ['google', 'scene', 'own'].includes(v) ? v : 'google'; saveSettings(); vsrcShow(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    $('#rls-voice-url').val(settings.voiceUrl).on('change', function () { settings.voiceUrl = String($(this).val() || '').trim().slice(0, 200); saveSettings(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    $('#rls-voice-key2').val(settings.voiceKey2).on('change', function () { settings.voiceKey2 = String($(this).val() || '').trim().slice(0, 200); saveSettings(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    $('#rls-voice-model-oai').val(settings.voiceModelOai).on('change', function () { const v = String($(this).val() || '').trim(); settings.voiceModelOai = /^[\w.\-\/:]{2,100}$/.test(v) ? v : 'gpt-4o-mini-tts'; $(this).val(settings.voiceModelOai); saveSettings(); });
+    $('#rls-base').on('change.vsrc', vsrcShow);
+    vsrcShow();
+    $('#rls-voice-key').val(settings.voiceKey).on('change', function () { settings.voiceKey = String($(this).val() || '').trim().slice(0, 200); saveSettings(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    $('#rls-voice-model').val(settings.voiceModel).on('change', function () { const v = String($(this).val() || '').trim(); settings.voiceModel = /^[\w.\-]{3,80}$/.test(v) ? v : 'gemini-3.8-flash-tts'; settings.voiceShape = ''; $(this).val(settings.voiceModel); saveSettings(); });
+    $('#rls-voice-auto').prop('checked', !!settings.voiceAuto).on('change', function () { settings.voiceAuto = this.checked; saveSettings(); });
+    $('#rls-voice-narr').html(voiceOptions(settings.voiceNarr, true)).on('change', function () { const v = $(this).val(); settings.voiceNarr = v === 'off' || VOICE_BY_ID[v] ? v : 'narrator'; saveSettings(); if (novel && novel.voiceSync) novel.voiceSync(); });
+    $('#rls-voice-narrtest').on('click', () => voiceTest(settings.voiceNarr === 'off' ? 'narrator' : settings.voiceNarr));
+    $('#rls-voice-vol').val(settings.voiceVol).on('input change', function () { const v = parseFloat($(this).val()); settings.voiceVol = isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.9; if (voicePlayer) voicePlayer.audio.volume = settings.voiceVol; saveSettings(); });
+    const jaLock = () => $('#rls-voice-ja-narr').prop('disabled', !settings.voiceJa).closest('label').css('opacity', settings.voiceJa ? '' : '.55');
+    $('#rls-voice-ja').prop('checked', !!settings.voiceJa).on('change', function () { settings.voiceJa = this.checked; saveSettings(); jaLock(); });
+    $('#rls-voice-ja-narr').prop('checked', !!settings.voiceJaNarr).on('change', function () { settings.voiceJaNarr = this.checked; saveSettings(); });
+    jaLock();
+    $('#rls-voice-pick').prop('checked', settings.voicePick !== false).on('change', function () { settings.voicePick = this.checked; saveSettings(); });
+    paintVoiceCast(); bindVoiceCast();
     $('#rls-react-user').prop('checked', settings.reactToUser).on('change', function () { settings.reactToUser = this.checked; saveSettings(); });
     $('#rls-user-chance').val(settings.userBarkChance).on('change', function () { settings.userBarkChance = Math.max(0, Math.min(100, parseInt($(this).val()) || 0)); $(this).val(settings.userBarkChance); saveSettings(); });
     $('#rls-thoughts').prop('checked', settings.allowThoughts).on('change', function () { settings.allowThoughts = this.checked; saveSettings(); });
@@ -4099,7 +4487,7 @@ function openNovel(fromId = null) {
             <span class="rls-vn-plate"></span>
             <span class="rls-vn-face" aria-hidden="true"></span>
             <span class="rls-vn-text"></span>
-            <span class="rls-vn-foot"><span class="rls-vn-loot" role="button" tabindex="0" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><span class="rls-vn-count"></span><span class="rls-vn-next">▼</span></span>
+            <span class="rls-vn-foot"><span class="rls-vn-voice" role="button" tabindex="0" hidden><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span><span class="rls-vn-loot" role="button" tabindex="0" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><span class="rls-vn-count"></span><span class="rls-vn-next">▼</span></span>
         </button>
         <form class="rls-vn-say">
             <textarea rows="1" class="rls-vn-input" placeholder="${escapeHtml(t('novel_say'))}" aria-label="${escapeHtml(t('novel_say'))}"></textarea>
@@ -4425,6 +4813,9 @@ function openNovel(fromId = null) {
         box.classList.toggle('end', end);
         count.textContent = end ? '' : `${k + 1} / ${N.steps.length}`;
         syncSplitting(); syncLoot();
+        // a new line: what was being said stops; with «voice each line» on, the new one is said
+        if (moved) { voiceStop(); if (!quiet && settings.voiceAuto && voiceCanSpeak(st0)) voiceSpeak(st0); }
+        voiceSync();
         readAhead();
         list.querySelectorAll('.rls-vn-logrow.cur').forEach(x => x.classList.remove('cur'));
         const row = list.querySelector(`[data-k="${k}"]`); if (row) row.classList.add('cur');
@@ -4461,6 +4852,27 @@ function openNovel(fromId = null) {
     N.syncSplitting = syncSplitting;
     /* RPG Engine's loupe for the reply on screen: the same button as in the chat, pressed for you —
        its search, its popup, its one search per reply. Only where the Engine has put one. */
+    /* (1.10.0) the voice: a small speaker in the box's corner; pressed again while it speaks, it stops */
+    const voiceEl = $q('.rls-vn-voice');
+    const voiceSync = () => {
+        const st1 = N.steps[N.idx];
+        const can = voiceCanSpeak(st1);
+        voiceEl.hidden = !can;
+        const lab = t(voiceEl.classList.contains('on') || voiceEl.classList.contains('busy') ? 'voice_stop' : 'voice_btn');
+        if (voiceEl.title !== lab) { voiceEl.title = lab; voiceEl.setAttribute('aria-label', lab); }
+    };
+    N.voiceSync = voiceSync;
+    const voiceGo = () => {
+        if (voiceEl.classList.contains('on') || voiceEl.classList.contains('busy')) { voiceStop(); return; }
+        voiceSpeak(N.steps[N.idx]);
+    };
+    N.onVoice = e => {
+        const st2 = e && e.detail && e.detail.state;
+        voiceEl.classList.toggle('busy', st2 === 'load');
+        voiceEl.classList.toggle('on', st2 === 'play');
+        voiceSync();
+    };
+    document.addEventListener('rls:voice', N.onVoice);
     const lootEl = $q('.rls-vn-loot');
     const lootBtn = () => {
         const st1 = N.steps[N.idx];
@@ -4616,7 +5028,8 @@ function openNovel(fromId = null) {
     $q('.rls-vn-regen').addEventListener('click', e => { e.stopPropagation(); if (stBusy()) return; document.getElementById('option_regenerate')?.click(); });
     $q('.rls-vn-stop').addEventListener('click', e => { e.stopPropagation(); document.getElementById('mes_stop')?.click(); });
 
-    box.addEventListener('click', e => { if (e.target.closest('a')) return; if (e.target.closest('.rls-vn-loot')) { e.stopPropagation(); lootGo(); return; } next(); });
+    box.addEventListener('click', e => { if (e.target.closest('a')) return; if (e.target.closest('.rls-vn-loot')) { e.stopPropagation(); lootGo(); return; } if (e.target.closest('.rls-vn-voice')) { e.stopPropagation(); voiceGo(); return; } next(); });
+    voiceEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); voiceGo(); } });
     stage.addEventListener('click', next);
     // a line of your own: SillyTavern's own box and button send it, as if typed there
     const fit = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
@@ -4686,6 +5099,8 @@ function closeNovel(byHand = false) {
     novel = null;
     N.off && N.off();
     if (N.onLensScene) document.removeEventListener('rpg:lens-scene', N.onLensScene);
+    if (N.onVoice) document.removeEventListener('rls:voice', N.onVoice);
+    voiceStop();
     clearInterval(N.timer);
     clearInterval(N.underTimer);
     clearTimeout(N.cardTimer);

@@ -1193,3 +1193,34 @@ body.rls-novel-on:has(.rls-vn.under) :is(#top-bar, #top-settings-holder, #rls-la
 
 .rls-vn-mem-draw { margin-left: auto; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(243, 212, 138, .35); background: rgba(243, 212, 138, .12); color: #f3e6c4; font: inherit; font-size: 13px; cursor: pointer; }
 .rls-vn-mem-draw + .rls-vn-mem-x { margin-left: 8px; }
+/* (1.9.1) a phone: the novel's top row — the suite's buttons and the novel's own — keeps every button on the
+   screen (six suite buttons pushed the first one past the left edge at 390 px) */
+@media (max-width: 460px) {
+    .rls-vn.novel .rls-vn-top { gap: 3px; right: 6px; max-width: calc(100vw - 12px); }
+    .rls-vn.novel .rls-vn-hud { gap: 3px; margin-right: 3px; }
+    .rls-vn.novel .rls-vn-top button { min-width: 28px; padding: 5px 5px; }
+}
+
+/* (1.10.0) THE VOICE — the speaker in the box's corner, and its settings */
+.rls-vn-voice { display: inline-grid; place-items: center; width: 26px; height: 26px; margin: -6px 2px -6px 0; border-radius: 50%; cursor: pointer; font-size: 13px; color: inherit; opacity: .8; transition: opacity .08s ease-out, transform .08s ease-out, background-color .08s ease-out; }
+.rls-vn-voice[hidden] { display: none; }
+.rls-vn-voice:hover, .rls-vn-voice:focus-visible { opacity: 1; outline: none; transform: scale(1.12); background: rgba(127, 127, 127, .16); }
+.rls-vn-voice:focus-visible { box-shadow: 0 0 0 1.5px currentColor; }
+.rls-vn-voice.busy i { animation: rls-voice-wait 1s ease-in-out infinite; }
+.rls-vn-voice.on { opacity: 1; background: rgba(127, 127, 127, .18); }
+.rls-vn-voice.on i { animation: rls-voice-beat .9s ease-in-out infinite; }
+@keyframes rls-voice-wait { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes rls-voice-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .rls-vn-voice.busy i, .rls-vn-voice.on i { animation: none; } }
+.rls-settings .rls-minihead { font-size: .8rem; font-weight: 700; opacity: .9; margin: 10px 0 4px; }
+.rls-voice-cast { display: flex; flex-direction: column; gap: 4px; }
+.rls-voice-row { display: flex; align-items: center; gap: 6px; }
+.rls-voice-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .86rem; }
+.rls-voice-row select { flex: 0 1 170px; width: auto; margin: 0; }
+.rls-voice-row .menu_button, .rls-voice-add .menu_button { margin: 0; padding: 4px 8px; min-width: 0; }
+.rls-voice-add { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rls-voice-add select { width: auto; flex: 1 1 140px; margin: 0; }
+.rls-settings .rls-voice-sub { margin-left: 22px; }
+/* (1.10.2) the voice's source blocks, and the volume on its own line */
+.rls-settings .rls-voice-volrow input[type="range"] { width: 100%; margin: 4px 0 0; }
+.rls-settings .rls-vsrc { margin: 2px 0 4px; }
