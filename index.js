@@ -100,13 +100,17 @@ const I18N = {
         hud_map: 'Map', hud_diary: 'Diary', hud_life: 'Life', hud_pack: 'Backpack', hud_gear: 'Gear', hud_shop: 'Vendors', hud_vitals: 'Vitals',
         got_title: 'Received', got_coins: '+{n} coins', novel_earlier: 'Earlier lines', novel_splitting: 'Sorting out who speaks…', novel_loot: 'Search the scene', novel_loot_busy: 'Searching…', novel_loot_spent: 'Already searched here', novel_place: 'Place', info_day_n: 'Day {n}',
         set_sec_novel: 'Novel', set_novel_btn: 'A ▶ button on each reply opens it in the novel', set_novel_open: 'Open the novel now', novel_btn: 'Play in the novel',
+        set_novel_atmo: 'Atmosphere from Scene Card (light by time of day, rain, snow, fog)',
+        novel_auto: 'Auto-read (A)', novel_auto_on: 'Stop auto-read (A)', novel_hide_ui: 'Hide interface (H)',
+        novel_barks_pill: 'Scene: {n}', novel_barks_hide: 'Hide reactions',
+        pending_remove: 'Remove item',
         set_pass_toast: 'Show a small pop-up saying who answers next',
         set_mappres: 'Presence from RPG Map ("Who is where")',
         roster_map: '🗺 map', roster_map_hint: 'Placed by RPG Map: with you, or in another room. Your switch overrides it.',
         set_sec_compress: 'Long cards', set_compress: 'Long cards are condensed before they are sent (once, kept)', set_compress_over: 'Condense cards longer than (tokens):',
         set_faces: 'Split replies by roles', set_sec_cast: 'Who is in the scene', set_sec_roles: 'Replies by roles',
         set_faces_hint: 'Each person’s lines and actions in their own block, with their face. One side call per reply. Older replies: the button in the message menu.',
-        parts_btn: 'Split by roles', parts_plain: 'Show as plain text', parts_compact: 'Only the spoken lines', parts_full: 'Lines and actions', parts_failed: 'Could not split this reply.', parts_one: 'Nothing to split here.', scene_btn: 'Play as a scene', scene_log: 'Log', scene_close: 'Close', scene_end: 'End of the reply', scene_hint: 'Click, Space or → — next · ← — back · Esc — close', cg_make: 'Draw this moment (Character Lens)', cg_draw_now: 'Draw the moment on screen', cg_memories: 'Memories', cg_count: '{n} scenes', cg_close: 'Close', cg_open: 'Open this scene', cg_del: 'Delete this scene', cg_del_sure: 'Tap again to delete', cg_none: 'No scenes yet. At a turning point the novel draws one by itself — or press the camera.', cg_drawing: 'Character Lens is drawing this moment…', set_cg_auto: 'Full-screen CG at turning points (drawn by Character Lens)', novel_menu: 'Novel mode', novel_exit: 'Back to the chat', novel_say: 'Your line…', novel_send: 'Send', novel_prev: 'Previous version', novel_next: 'Another version', novel_regen: 'Regenerate', novel_stop: 'Stop', novel_busy: 'Wait until the reply is finished.', novel_wait: 'The reply is on its way…', novel_hint: 'Click or Space — next · ← — back · Enter — send · Esc — back to the chat', novel_return: 'Return to the character', novel_ask: 'Suggest choices', novel_empty: 'Write the first line below.',
+        parts_btn: 'Split by roles', parts_plain: 'Show as plain text', parts_compact: 'Only the spoken lines', parts_full: 'Lines and actions', parts_failed: 'Could not split this reply.', parts_one: 'Nothing to split here.', scene_btn: 'Play as a scene', scene_log: 'Log', scene_close: 'Close', scene_end: 'End of the reply', scene_hint: 'Click, Space or → — next · ← — back · Esc — close', cg_make: 'Draw this moment (Character Lens)', cg_draw_now: 'Draw the moment on screen', cg_memories: 'Memories', cg_count: '{n} scenes', cg_close: 'Close', cg_open: 'Open this scene', cg_del: 'Delete this scene', cg_del_sure: 'Tap again to delete', cg_none: 'No scenes yet. At a turning point the novel draws one by itself — or press the camera.', cg_drawing: 'Character Lens is drawing this moment…', set_cg_auto: 'Full-screen CG at turning points (drawn by Character Lens)', novel_menu: 'Novel mode', novel_exit: 'Back to the chat', novel_say: 'Your line…', novel_send: 'Send', novel_prev: 'Previous version', novel_next: 'Another version', novel_regen: 'Regenerate', novel_stop: 'Stop', novel_busy: 'Wait until the reply is finished.', novel_wait: 'The reply is on its way…', novel_hint: 'Click or Space — next · ← — back · A — auto · H — hide · Enter — send · Esc — back to the chat', novel_return: 'Return to the character', novel_ask: 'Suggest choices', novel_empty: 'Write the first line below.',
         set_autonpc: 'Offer diary NPCs in the roster',
         set_autonpc_hint: 'They are listed so you can let them in with "+" or the switch. Being mentioned is not enough — an NPC nobody invited stays silent.',
         roster_diary: 'From the Diary',
@@ -202,13 +206,17 @@ const I18N = {
         hud_map: 'Карта', hud_diary: 'Дневник', hud_life: 'Жизнь', hud_pack: 'Рюкзак', hud_gear: 'Экипировка', hud_shop: 'Вендоры', hud_vitals: 'Состояние',
         got_title: 'Получено', got_coins: '+{n} {coins}', novel_earlier: 'Раньше', novel_splitting: 'Разбираю, кто говорит…', novel_loot: 'Обыскать сцену', novel_loot_busy: 'Ищу…', novel_loot_spent: 'Здесь уже искали', novel_place: 'Место', info_day_n: 'День {n}',
         set_sec_novel: 'Новелла', set_novel_btn: 'Кнопка ▶ на каждом ответе открывает его в новелле', set_novel_open: 'Открыть новеллу сейчас', novel_btn: 'Играть в новелле',
+        set_novel_atmo: 'Атмосфера по карточке сцены (свет времени суток, дождь, снег, туман)',
+        novel_auto: 'Авточтение (A)', novel_auto_on: 'Остановить авточтение (A)', novel_hide_ui: 'Скрыть интерфейс (H)',
+        novel_barks_pill: 'В сцене: {n}', novel_barks_hide: 'Свернуть реакции',
+        pending_remove: 'Убрать предмет',
         set_pass_toast: 'Показывать всплывающую подсказку, кто отвечает следующим',
         set_mappres: 'Присутствие по карте («Кто где»)',
         roster_map: '🗺 карта', roster_map_hint: 'Решает RPG Map: с тобой или в другой комнате. Твой переключатель главнее.',
         set_sec_compress: 'Длинные карточки', set_compress: 'Длинные карточки сжимаются перед отправкой (один раз, запоминается)', set_compress_over: 'Сжимать карточки длиннее (токенов):',
         set_faces: 'Разбивать ответы по ролям', set_sec_cast: 'Кто в сцене', set_sec_roles: 'Ответы по ролям',
         set_faces_hint: 'Реплики и действия каждого — в своём блоке, с портретом. Один запрос к модели сцены на ответ. Для старых сообщений — кнопка в меню сообщения.',
-        parts_btn: 'Разбить по ролям', parts_plain: 'Показать обычным текстом', parts_compact: 'Только реплики', parts_full: 'Реплики и действия', parts_failed: 'Не получилось разбить этот ответ.', parts_one: 'Здесь нечего разбивать.', scene_btn: 'Показать сценой', scene_log: 'Журнал', scene_close: 'Закрыть', scene_end: 'Конец ответа', scene_hint: 'Клик, пробел или → — дальше · ← — назад · Esc — закрыть', cg_make: 'Нарисовать этот момент (Character Lens)', cg_draw_now: 'Нарисовать момент на экране', cg_memories: 'Воспоминания', cg_count: 'сцен: {n}', cg_close: 'Закрыть', cg_open: 'Открыть сцену', cg_del: 'Удалить сцену', cg_del_sure: 'Нажми ещё раз — удалится', cg_none: 'Сцен пока нет. В поворотный момент новелла нарисует её сама — или нажми на фотоаппарат.', cg_drawing: 'Character Lens рисует этот момент…', set_cg_auto: 'CG на весь экран в поворотные моменты (рисует Character Lens)', novel_menu: 'Режим новеллы', novel_exit: 'Вернуться в чат', novel_say: 'Твоя реплика…', novel_send: 'Отправить', novel_prev: 'Предыдущая версия', novel_next: 'Другая версия', novel_regen: 'Перегенерировать', novel_stop: 'Остановить', novel_busy: 'Дождись, пока ответ допишется.', novel_wait: 'Ответ пишется…', novel_hint: 'Клик или пробел — дальше · ← — назад · Enter — отправить · Esc — в чат', novel_return: 'Вернуться к персонажу', novel_ask: 'Предложить варианты', novel_empty: 'Напиши первую реплику внизу.',
+        parts_btn: 'Разбить по ролям', parts_plain: 'Показать обычным текстом', parts_compact: 'Только реплики', parts_full: 'Реплики и действия', parts_failed: 'Не получилось разбить этот ответ.', parts_one: 'Здесь нечего разбивать.', scene_btn: 'Показать сценой', scene_log: 'Журнал', scene_close: 'Закрыть', scene_end: 'Конец ответа', scene_hint: 'Клик, пробел или → — дальше · ← — назад · Esc — закрыть', cg_make: 'Нарисовать этот момент (Character Lens)', cg_draw_now: 'Нарисовать момент на экране', cg_memories: 'Воспоминания', cg_count: 'сцен: {n}', cg_close: 'Закрыть', cg_open: 'Открыть сцену', cg_del: 'Удалить сцену', cg_del_sure: 'Нажми ещё раз — удалится', cg_none: 'Сцен пока нет. В поворотный момент новелла нарисует её сама — или нажми на фотоаппарат.', cg_drawing: 'Character Lens рисует этот момент…', set_cg_auto: 'CG на весь экран в поворотные моменты (рисует Character Lens)', novel_menu: 'Режим новеллы', novel_exit: 'Вернуться в чат', novel_say: 'Твоя реплика…', novel_send: 'Отправить', novel_prev: 'Предыдущая версия', novel_next: 'Другая версия', novel_regen: 'Перегенерировать', novel_stop: 'Остановить', novel_busy: 'Дождись, пока ответ допишется.', novel_wait: 'Ответ пишется…', novel_hint: 'Клик или пробел — дальше · ← — назад · A — авто · H — скрыть · Enter — отправить · Esc — в чат', novel_return: 'Вернуться к персонажу', novel_ask: 'Предложить варианты', novel_empty: 'Напиши первую реплику внизу.',
         set_autonpc: 'Показывать NPC из дневника в списке сцены',
         set_autonpc_hint: 'Они появляются в списке, чтобы их можно было впустить кнопкой «+» или переключателем. Одного упоминания мало — неприглашённый NPC молчит.',
         roster_diary: 'Из дневника',
@@ -381,6 +389,7 @@ function loadSettings() {
         novelFace: 'nosprite', // the speaker's portrait in the box: always | nosprite | never
         novelHud: true,        // buttons for RPG Map, the Diary, RPG Life over the novel
         novelPlace: true,      // the place's name, and a change of place played as a passage
+        novelAtmo: true,       // light by time of day, rain, snow, fog from the Scene Card
         novelInfo: { time: true, date: true, place: true, weather: true },   // the small plate in the corner (from the Scene Card and the Map)
         novelFight: 'combat',  // RPG Vitals' bars over the novel: combat | always | off
         novelFightShow: { hp: true, food: false, fatigue: false, mana: false },
@@ -432,6 +441,7 @@ function loadSettings() {
     if (!Number.isFinite(settings.voiceVol)) settings.voiceVol = defaults.voiceVol;
     settings.voiceVol = Math.max(0, Math.min(1, settings.voiceVol));
     if (typeof settings.voiceModel !== 'string' || !/^[\w.\-]{3,80}$/.test(settings.voiceModel.trim())) settings.voiceModel = defaults.voiceModel;
+    voiceDedupeSaved();
 }
 function saveSettings() {
     extension_settings[MODULE_NAME] = settings;
@@ -1342,8 +1352,10 @@ function renderBarks(messageId, startCollapsed = false) {
         const think = b.kind === 'think';
         const whisper = b.kind === 'whisper';
         const side = layout[i].side;
+        let hue = 0; for (const ch of String(b.name || '')) hue = (hue * 31 + ch.charCodeAt(0)) % 360;
         const chip = document.createElement('div');
         chip.className = `rls-chip ${side} ${think ? 'think' : ''} ${whisper ? 'whisper' : ''} ${startCollapsed ? 'collapsed' : ''}`;
+        chip.style.setProperty('--rls-hue', String(hue));
         chip.innerHTML = `
             <div class="rls-mini">${avatarHtml(b.name)}${think ? '<span class="rls-mini-th">💭</span>' : ''}</div>
             <div class="rls-full">
@@ -1431,6 +1443,7 @@ function renderBarks(messageId, startCollapsed = false) {
         rlsBubbles.set(`${messageId}::stir`, d);
     }
     syncBubbles();   // one layout pass with real heights
+    if (novel && novel.syncBarks) novel.syncBarks();
 }
 
 // your line goes to the main chat, then the character's own card answers it:
@@ -2388,6 +2401,139 @@ Voices:
 {LIST}
 Answer with the voice id only.`;
 const voiceKeyOf = name => String(name || '').trim().toLowerCase().slice(0, 80);
+const VOICE_CYR_LAT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'iu', я: 'ia' };
+function voicePhonetic(word) {
+    let x = String(word || '').trim().toLowerCase().replace(/ё/g, 'е');
+    x = x.split('').map(ch => VOICE_CYR_LAT[ch] ?? ch).join('');
+    x = x.replace(/dzh|dz|j/g, 'j')
+        .replace(/tsch|tch|ch/g, 'ch')
+        .replace(/shch|sch/g, 'sh')
+        .replace(/ts|tz|tc/g, 'ts')
+        .replace(/ph/g, 'f')
+        .replace(/ck|q/g, 'k')
+        .replace(/c(?=[eiy])/g, 's')
+        .replace(/c/g, 'k')
+        .replace(/x/g, 'ks')
+        .replace(/w/g, 'v')
+        .replace(/ai|ei|ay|ey/g, 'e')
+        .replace(/yu/g, 'iu')
+        .replace(/ya/g, 'ia')
+        .replace(/y/g, 'i')
+        .replace(/[^a-z]/g, '')
+        .replace(/(.)\1+/g, '$1');
+    if (x.length > 3) x = x.replace(/([bcdfghjklmnpqrstvwxz])e$/, '$1');
+    return x;
+}
+function voiceWordDist(a, b) {
+    const m = a.length, n = b.length;
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+        const cur = [i];
+        for (let j = 1; j <= n; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        prev = cur;
+    }
+    return prev[n];
+}
+function sameVoiceName(a, b) {
+    const na = String(a || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+    const nb = String(b || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    const hasCyr = x => /[а-яё]/i.test(x), hasLat = x => /[a-z]/i.test(x);
+    if (!((hasCyr(na) && hasLat(nb)) || (hasLat(na) && hasCyr(nb)))) return false;
+    const aw = na.split(/\s+/), bw = nb.split(/\s+/);
+    if (!aw.length || aw.length !== bw.length) return false;
+    const startClass = ch => (ch === 'h' || ch === 'g') ? 'hg' : ch;
+    for (let i = 0; i < aw.length; i++) {
+        const pa = voicePhonetic(aw[i]), pb = voicePhonetic(bw[i]);
+        if (!pa || !pb) return false;
+        if (pa === pb) continue;
+        if (pa.length < 3 || pb.length < 3) return false;
+        if (startClass(pa[0]) !== startClass(pb[0])) return false;
+        const ca = pa.replace(/[aeiou]/g, ''), cb = pb.replace(/[aeiou]/g, '');
+        if (ca && cb && voiceWordDist(ca, cb) > (Math.min(ca.length, cb.length) <= 2 ? 0 : 1)) return false;
+        if (voiceWordDist(pa, pb) / Math.max(pa.length, pb.length) > 0.34) return false;
+    }
+    return true;
+}
+function voiceAliasesSafe(name) {
+    const out = [String(name || '').trim()];
+    try {
+        if (getContext().chatMetadata) out.push(...aliasNamesOf(name));
+    } catch (e) { /* outside a chat */ }
+    return [...new Set(out.filter(Boolean))];
+}
+function voiceResolveKey(name) {
+    const raw = voiceKeyOf(name);
+    if (!raw || raw === '__proto__' || raw === 'constructor' || raw === 'prototype') return '';
+    if (settings.voices && VOICE_BY_ID[settings.voices[raw]]) return raw;
+    const aliases = voiceAliasesSafe(name);
+    const norm = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+    const alSet = new Set(aliases.map(norm));
+    if (settings.voices) {
+        for (const k of Object.keys(settings.voices)) {
+            if (!VOICE_BY_ID[settings.voices[k]]) continue;
+            const disp = (settings.voiceNames && settings.voiceNames[k]) || k;
+            if (alSet.has(norm(k)) || alSet.has(norm(disp)) || aliases.some(al => sameVoiceName(al, disp) || sameVoiceName(al, k))) return k;
+        }
+    }
+    try {
+        const list = (typeof characters !== 'undefined' && Array.isArray(characters) ? characters : []).filter(c => c && c.name);
+        const card = list.find(c => alSet.has(norm(c.name)))
+            || onlyOne(list.filter(c => aliases.some(al => sameVoiceName(al, c.name))).map(c => ({ c })));
+        if (card && card.name) {
+            const ck = voiceKeyOf(card.name);
+            if (ck && ck !== '__proto__' && ck !== 'constructor' && ck !== 'prototype') return ck;
+        }
+    } catch (e) { /* ignore */ }
+    return raw;
+}
+function voiceDedupeSaved() {
+    if (!settings.voices || typeof settings.voices !== 'object') return false;
+    const keys = Object.keys(settings.voices).filter(k => VOICE_BY_ID[settings.voices[k]]);
+    if (!keys.length) return false;
+    const norm = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+    const cardList = (typeof characters !== 'undefined' && Array.isArray(characters) ? characters : []).filter(c => c && c.name);
+    const cardOf = disp => cardList.find(c => norm(c.name) === norm(disp))
+        || onlyOne(cardList.filter(c => sameVoiceName(disp, c.name)).map(c => ({ c })));
+    let changed = false;
+    // Step 1: migrate Cyrillic/alias keys to their canonical card key when unique
+    for (const k of [...keys]) {
+        if (!VOICE_BY_ID[settings.voices[k]]) continue;
+        const disp = (settings.voiceNames && settings.voiceNames[k]) || k;
+        const card = cardOf(disp) || cardOf(k);
+        if (!card) continue;
+        const ck = voiceKeyOf(card.name);
+        if (!ck || ck === k || ['__proto__', 'constructor', 'prototype'].includes(ck)) continue;
+        if (!VOICE_BY_ID[settings.voices[ck]]) {
+            settings.voices[ck] = settings.voices[k];
+            voiceNameKeep(ck, card.name);
+        }
+        delete settings.voices[k];
+        if (settings.voiceNames) delete settings.voiceNames[k];
+        changed = true;
+    }
+    // Step 2: collapse remaining cross-alphabet duplicates
+    const left = Object.keys(settings.voices).filter(k => VOICE_BY_ID[settings.voices[k]]);
+    for (let i = 0; i < left.length; i++) {
+        const ka = left[i];
+        if (!VOICE_BY_ID[settings.voices[ka]]) continue;
+        const da = (settings.voiceNames && settings.voiceNames[ka]) || ka;
+        for (let j = i + 1; j < left.length; j++) {
+            const kb = left[j];
+            if (!VOICE_BY_ID[settings.voices[kb]]) continue;
+            const db = (settings.voiceNames && settings.voiceNames[kb]) || kb;
+            if (!sameVoiceName(da, db) && !sameVoiceName(ka, kb)) continue;
+            delete settings.voices[kb];
+            if (settings.voiceNames) delete settings.voiceNames[kb];
+            changed = true;
+        }
+    }
+    if (changed) saveSettings();
+    return changed;
+}
 const voiceLabel = id => t('vp_' + id);
 // the name as written, for the list in the settings (the key is lower-case)
 function voiceNameKeep(key, name) { if (!settings.voiceNames || typeof settings.voiceNames !== 'object') settings.voiceNames = {}; if (key && name && !['__proto__', 'constructor', 'prototype'].includes(key)) settings.voiceNames[key] = String(name).slice(0, 80); }
@@ -2408,13 +2554,21 @@ function voiceText(x) {
 // the card's own words, for the side model to judge the voice by
 function voiceCardText(name) {
     try {
-        const c = (getContext().characters || characters || []).find(x => x && x.name === name);
-        if (!c) return '';
-        return [c.description, c.personality].map(x => String(x || '').trim()).filter(Boolean).join('\n').slice(0, 1500);
+        const list = (getContext().characters || characters || []).filter(x => x && x.name);
+        const norm = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+        const aliases = voiceAliasesSafe(name);
+        const alSet = new Set(aliases.map(norm));
+        const c = list.find(x => x.name === name)
+            || list.find(x => alSet.has(norm(x.name)))
+            || onlyOne(list.filter(x => aliases.some(al => sameVoiceName(al, x.name))).map(x => ({ c: x })));
+        if (c) return [c.description, c.personality].map(x => String(x || '').trim()).filter(Boolean).join('\n').slice(0, 1500);
+        const dn = diaryNpcs().find(n => alSet.has(norm(n.name)) || aliases.some(al => sameVoiceName(al, n.name)));
+        if (dn) return diaryPersona(dn);
+        return '';
     } catch (e) { return ''; }
 }
 async function voicePick(name) {
-    const key = voiceKeyOf(name);
+    const key = voiceResolveKey(name);
     if (!key) return null;
     if (VOICE_BY_ID[settings.voices[key]]) return settings.voices[key];
     if (!settings.voicePick || !apiKey()) return null;
@@ -2559,7 +2713,7 @@ async function voiceSegments(st0) {
         const tx = voiceText(st0.parts.map(x => x.text).join(' '));
         if (narr && tx) out.push({ text: tx, v: narr, line: false });
     } else {
-        const v = (await voicePick(st0.who)) || settings.voices[voiceKeyOf(st0.who)] || '';
+        const v = (await voicePick(st0.who)) || settings.voices[voiceResolveKey(st0.who)] || '';
         for (const x of st0.parts) {
             const tx = voiceText(x.text);
             if (!tx) continue;
@@ -2646,9 +2800,14 @@ function voiceOptions(sel, withOff) {
 function paintVoiceCast() {
     const box = document.getElementById('rls-voice-cast');
     if (!box) return;
+    voiceDedupeSaved();
     const names = new Map();
     for (const k of Object.keys(settings.voices)) names.set(k, (settings.voiceNames && settings.voiceNames[k]) || k);
-    for (const n of voiceChatNames()) names.set(voiceKeyOf(n), n);
+    for (const n of voiceChatNames()) {
+        const rk = voiceResolveKey(n);
+        if (!rk) continue;
+        if (!names.has(rk)) names.set(rk, n);
+    }
     const rows = [...names.entries()].filter(([k]) => VOICE_BY_ID[settings.voices[k]]);
     const free = [...names.entries()].filter(([k]) => !VOICE_BY_ID[settings.voices[k]]);
     box.innerHTML = (rows.length ? rows.map(([k, n]) => `<div class="rls-voice-row" data-k="${escapeHtml(k)}"><span class="rls-voice-name">${escapeHtml(n)}</span><select class="text_pole rls-voice-sel" aria-label="${escapeHtml(n)}">${voiceOptions(settings.voices[k], false)}</select><button type="button" class="menu_button rls-voice-test" title="${escapeHtml(t('voice_test'))}" aria-label="${escapeHtml(t('voice_test'))}"><i class="fa-solid fa-play"></i></button><button type="button" class="menu_button rls-voice-del" title="${escapeHtml(t('voice_del'))}" aria-label="${escapeHtml(t('voice_del'))}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')
@@ -2668,8 +2827,11 @@ function bindVoiceCast() {
         if (row && e.target.closest('.rls-voice-test')) voiceTest(settings.voices[row.dataset.k]);
         else if (row && e.target.closest('.rls-voice-del')) { delete settings.voices[row.dataset.k]; if (settings.voiceNames) delete settings.voiceNames[row.dataset.k]; saveSettings(); paintVoiceCast(); }
         else if (e.target.closest('.rls-voice-addgo')) {
-            const k = String(document.getElementById('rls-voice-addwho').value || ''), v = document.getElementById('rls-voice-addvoice').value;
-            if (k && VOICE_BY_ID[v] && !['__proto__', 'constructor', 'prototype'].includes(k)) { settings.voices[k] = v; const sel = document.getElementById('rls-voice-addwho'); voiceNameKeep(k, sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : k); saveSettings(); paintVoiceCast(); }
+            const rawK = String(document.getElementById('rls-voice-addwho').value || ''), v = document.getElementById('rls-voice-addvoice').value;
+            const sel = document.getElementById('rls-voice-addwho');
+            const disp = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : rawK;
+            const k = voiceResolveKey(disp || rawK);
+            if (k && VOICE_BY_ID[v] && !['__proto__', 'constructor', 'prototype'].includes(k)) { settings.voices[k] = v; voiceNameKeep(k, disp || k); saveSettings(); paintVoiceCast(); }
         }
     });
 }
@@ -2764,6 +2926,7 @@ function settingsHtml() {
                 <div class="rls-row stack"><label for="rls-novel-face">${t('set_novel_face')}</label><select id="rls-novel-face" class="text_pole"><option value="nosprite">${t('face_nosprite')}</option><option value="always">${t('face_always')}</option><option value="never">${t('face_never')}</option></select></div>
                 <label class="checkbox_label"><input type="checkbox" id="rls-novel-hud"> ${t('set_novel_hud')}</label>
                 <label class="checkbox_label"><input type="checkbox" id="rls-novel-place"> ${t('set_novel_place')}</label>
+                <label class="checkbox_label"><input type="checkbox" id="rls-novel-atmo"> ${t('set_novel_atmo')}</label>
                 <div class="rls-row stack"><label>${t('set_novel_info')}</label><div class="rls-checks">${['time', 'date', 'place', 'weather'].map(k => `<label class="checkbox_label"><input type="checkbox" id="rls-novel-info-${k}" class="rls-novel-info" data-k="${k}"> ${t('info_' + k)}</label>`).join('')}</div></div>
                 <div class="rls-row stack"><label for="rls-novel-fight">${t('set_novel_fight')}</label><select id="rls-novel-fight" class="text_pole"><option value="combat">${t('fight_combat')}</option><option value="always">${t('fight_always')}</option><option value="off">${t('fight_off')}</option></select></div>
                 <div class="rls-row stack rls-fight-more"><label>${t('fight_show')}</label><div class="rls-checks">${['hp', 'food', 'fatigue', 'mana'].map(k => `<label class="checkbox_label"><input type="checkbox" id="rls-novel-fshow-${k}" class="rls-novel-fshow" data-k="${k}"> ${t('fight_' + k)}</label>`).join('')}</div></div>
@@ -2918,6 +3081,7 @@ function setupUI() {
     $('.rls-novel-fshow').each(function () { this.checked = !!settings.novelFightShow[this.dataset.k]; }).on('change', function () { settings.novelFightShow[this.dataset.k] = this.checked; saveSettings(); novelLook(); });
     fightMore();
     $('#rls-novel-place').prop('checked', settings.novelPlace !== false).on('change', function () { settings.novelPlace = this.checked; saveSettings(); novelLook(); });
+    $('#rls-novel-atmo').prop('checked', settings.novelAtmo !== false).on('change', function () { settings.novelAtmo = this.checked; saveSettings(); novelLook(); });
     $('#rls-novel-open').on('click', () => { if (!settings.enabled) { toastr.info(t('set_enable')); return; } if (isChatOpen()) openNovel(); });
     $('#rls-pass-toast').prop('checked', !!settings.passToast).on('change', function () { settings.passToast = this.checked; saveSettings(); });
     $('#rls-compress').prop('checked', settings.compress !== false).on('change', function () { settings.compress = this.checked; saveSettings(); });
@@ -4378,15 +4542,20 @@ function cgOrder(messageId, hint) {
     console.log('[Living Scene] a turning point — Character Lens draws it:', h);
     window.RPG.lens.drawScene(messageId, h).catch(() => {});
 }
+function extOn(mod) {
+    const cfg = (getContext().extensionSettings || {})[mod];
+    if (cfg && typeof cfg === 'object' && 'enabled' in cfg) return !!cfg.enabled;
+    return true;
+}
 const HUD = [
-    { id: 'map', icon: 'fa-map-location-dot', key: 'hud_map', ok: () => !!document.getElementById('rpg-map-btn'), go: () => document.getElementById('rpg-map-btn').click() },
-    { id: 'diary', icon: 'fa-book', key: 'hud_diary', ok: () => !!document.getElementById('rpg-diary-btn'), go: () => document.getElementById('rpg-diary-btn').click() },
-    { id: 'life', icon: 'fa-house-chimney', key: 'hud_life', ok: () => !!(window.RPG && window.RPG.life && typeof window.RPG.life.open === 'function'), go: () => window.RPG.life.open() },
+    { id: 'map', icon: 'fa-map-location-dot', key: 'hud_map', ok: () => extOn('rpg_map_engine') && hudBtnOn('rpg-map-btn'), go: () => document.getElementById('rpg-map-btn').click() },
+    { id: 'diary', icon: 'fa-book', key: 'hud_diary', ok: () => extOn('rpg_diary') && hudBtnOn('rpg-diary-btn'), go: () => document.getElementById('rpg-diary-btn').click() },
+    { id: 'life', icon: 'fa-house-chimney', key: 'hud_life', ok: () => extOn('rpg_life') && !!(window.RPG && window.RPG.life && typeof window.RPG.life.open === 'function' && (typeof window.RPG.life.isEnabled !== 'function' || window.RPG.life.isEnabled())), go: () => window.RPG.life.open() },
     // the rest of the suite, each by its own button (shown only while that extension is on)
-    { id: 'pack', icon: 'fa-suitcase', key: 'hud_pack', ok: () => hudBtnOn('rpg-inventory-btn'), go: () => document.getElementById('rpg-inventory-btn').click() },
-    { id: 'gear', icon: 'fa-shirt', key: 'hud_gear', ok: () => hudBtnOn('rpg-eq-btn'), go: () => document.getElementById('rpg-eq-btn').click() },
-    { id: 'shop', icon: 'fa-store', key: 'hud_shop', ok: () => hudBtnOn('rpg-vnd-btn'), go: () => document.getElementById('rpg-vnd-btn').click() },
-    { id: 'vitals', icon: 'fa-heart-pulse', key: 'hud_vitals', ok: () => hudBtnOn('rpg-vit-btn'), go: () => document.getElementById('rpg-vit-btn').click() },
+    { id: 'pack', icon: 'fa-suitcase', key: 'hud_pack', ok: () => extOn('tavern_rpg_engine') && hudBtnOn('rpg-inventory-btn'), go: () => document.getElementById('rpg-inventory-btn').click() },
+    { id: 'gear', icon: 'fa-shirt', key: 'hud_gear', ok: () => extOn('rpg_equipment') && hudBtnOn('rpg-eq-btn'), go: () => document.getElementById('rpg-eq-btn').click() },
+    { id: 'shop', icon: 'fa-store', key: 'hud_shop', ok: () => extOn('rpg_vendors') && hudBtnOn('rpg-vnd-btn'), go: () => document.getElementById('rpg-vnd-btn').click() },
+    { id: 'vitals', icon: 'fa-heart-pulse', key: 'hud_vitals', ok: () => extOn('rpg_vitals') && hudBtnOn('rpg-vit-btn'), go: () => document.getElementById('rpg-vit-btn').click() },
 ];
 // an extension's own button: there and not switched off (a switched-off extension hides it)
 function hudBtnOn(id) { const b = document.getElementById(id); return !!b && b.style.display !== 'none' && getComputedStyle(b).display !== 'none'; }
@@ -4406,6 +4575,50 @@ const HUD_OPEN = ['#rpg-map-modal.visible', '#rpg-diary-modal.visible', '#rpg-li
 const hudSomethingOpen = () => HUD_OPEN.some(sel => { const el = document.querySelector(sel); return !!el && getComputedStyle(el).display !== 'none'; });
 const NOVEL_BACK = 24;   // messages taken into the novel's timeline
 let novel = null;
+const ATMO_RX = {
+    storm: /(storm|thunder|lightning|гроз|шторм|бур[яею])|⛈|🌩/i,
+    rain: /(rain|drizzle|shower|downpour|дожд|ливен|морос)|🌧|🌦|☔/i,
+    snow: /(snow|blizzard|sleet|flurr|снег|метел|пург|вьюг)|❄|🌨|☃/i,
+    fog: /(fog|mist|haze|smog|туман|мгл|дымк)|🌫/i,
+    windy: /(wind|gale|gust|ветер|ветрен|порыв)|💨/i,
+    heavy: /(heavy|hard|pouring|torrential|сильн|проливн|густ)/i,
+    light: /(light|slight|soft|gentle|слаб|лёгк|легк|мелк)/i,
+    night: /(night|midnight|ноч|полноч)|🌙|🌃/i,
+    dawn: /(dawn|sunrise|morning|рассвет|утр)|🌅/i,
+    dusk: /(dusk|sunset|evening|twilight|закат|вечер|сумерк)|🌆/i,
+    indoors: /(room|indoor|inside|hall|office|kitchen|bedroom|bathroom|car|carriage|cabin|apartment|basement|attic|library|study|salon|castle|manor|palace|tavern|inn|комнат|внутри|зал|кабинет|кухн|спальн|ванн|машин|карет|салон|квартир|подвал|чердак|купе|библиотек|замок|особняк|дворец|таверн|трактир)/i,
+    warm: /(tavern|inn|hearth|fireplace|candle|campfire|lantern|таверн|трактир|камин|очаг|костёр|костер|свеч)/i,
+};
+function parseNovelAtmo(sc, roomName) {
+    const w = String((sc && sc.weather) || '');
+    const t0 = String((sc && sc.time) || '');
+    const loc = String((sc && sc.location) || roomName || '');
+    const all = `${w} ${(sc && sc.date) || ''} ${t0}`;
+    let precip = 'none';
+    if (ATMO_RX.storm.test(w)) precip = 'storm';
+    else if (ATMO_RX.rain.test(w)) precip = 'rain';
+    else if (ATMO_RX.snow.test(w)) precip = 'snow';
+    let phase = 'day';
+    const tm = t0.match(/(\d{1,2})[:.](\d{2})/);
+    if (tm) {
+        const h = parseInt(tm[1], 10);
+        if (h >= 5 && h < 9) phase = 'dawn';
+        else if (h >= 9 && h < 17) phase = 'day';
+        else if (h >= 17 && h < 21) phase = 'dusk';
+        else phase = 'night';
+    } else if (ATMO_RX.night.test(all)) phase = 'night';
+    else if (ATMO_RX.dawn.test(all)) phase = 'dawn';
+    else if (ATMO_RX.dusk.test(all)) phase = 'dusk';
+    return {
+        phase,
+        precip,
+        fog: ATMO_RX.fog.test(w),
+        wind: ATMO_RX.windy.test(w) || precip === 'storm' ? 'strong' : 'calm',
+        intensity: ATMO_RX.heavy.test(w) ? 'heavy' : ATMO_RX.light.test(w) ? 'light' : 'normal',
+        indoors: ATMO_RX.indoors.test(loc),
+        warm: ATMO_RX.warm.test(loc),
+    };
+}
 function exploring() {
     const bar = document.getElementById('rpg-solo-bar');
     if (!bar || getComputedStyle(bar).display === 'none') return null;
@@ -4455,9 +4668,10 @@ function openNovel(fromId = null) {
     ov.className = 'rls-vn novel';
     ov.setAttribute('role', 'dialog');
     ov.setAttribute('aria-label', t('novel_menu'));
-    const B = (cls, icon, key) => `<button type="button" class="${cls}" title="${escapeHtml(t(key))}" aria-label="${escapeHtml(t(key))}"><i class="fa-solid ${icon}"></i></button>`;
+    const B = (cls, icon, key) => `<button type="button" class="${cls}" data-tip="${escapeHtml(t(key))}" aria-label="${escapeHtml(t(key))}"><i class="fa-solid ${icon}"></i></button>`;
     ov.innerHTML = `<div class="rls-vn-bg"></div><div class="rls-vn-shade"></div>
         <div class="rls-vn-stage"></div>
+        <div class="rls-vn-atmo" aria-hidden="true"><div class="rls-vn-atmo-light"></div><div class="rls-vn-atmo-fx"></div><div class="rls-vn-atmo-flash"></div></div>
         <div class="rls-vn-cg" aria-hidden="true"></div>
         <div class="rls-vn-veil"></div>
         <div class="rls-vn-card" aria-live="polite"></div>
@@ -4468,15 +4682,22 @@ function openNovel(fromId = null) {
         <div class="rls-vn-where"></div>
         <div class="rls-vn-top">
             <span class="rls-vn-hud"></span>
-            ${B('rls-vn-solo', 'fa-arrow-left-long', 'novel_return')}
-            ${B('rls-vn-prev', 'fa-chevron-left', 'novel_prev')}
-            ${B('rls-vn-next2', 'fa-chevron-right', 'novel_next')}
-            ${B('rls-vn-regen', 'fa-rotate-right', 'novel_regen')}
-            ${B('rls-vn-stop', 'fa-stop', 'novel_stop')}
-            <button type="button" class="rls-vn-logbtn" title="${escapeHtml(t('scene_log'))}" aria-label="${escapeHtml(t('scene_log'))}"><i class="fa-solid fa-scroll"></i><span>${escapeHtml(t('scene_log'))}</span></button>
-            ${lensOk() ? B('rls-vn-cgbtn', 'fa-camera', 'cg_make') + `<button type="button" class="rls-vn-membtn" title="${escapeHtml(t('cg_memories'))}" aria-label="${escapeHtml(t('cg_memories'))}"><i class="fa-solid fa-images"></i><span>${escapeHtml(t('cg_memories'))}</span></button>` : ''}
+            <span class="rls-vn-ctrl">
+                ${B('rls-vn-solo', 'fa-arrow-left-long', 'novel_return')}
+                ${B('rls-vn-prev', 'fa-chevron-left', 'novel_prev')}
+                ${B('rls-vn-next2', 'fa-chevron-right', 'novel_next')}
+                ${B('rls-vn-regen', 'fa-rotate-right', 'novel_regen')}
+                ${B('rls-vn-stop', 'fa-stop', 'novel_stop')}
+                <i class="rls-vn-sep s1" aria-hidden="true"></i>
+                <button type="button" class="rls-vn-auto" aria-pressed="false" data-tip="${escapeHtml(t('novel_auto'))}" aria-label="${escapeHtml(t('novel_auto'))}"><i class="fa-solid fa-forward-step"></i></button>
+                ${B('rls-vn-hide', 'fa-eye-slash', 'novel_hide_ui')}
+                <i class="rls-vn-sep s2" aria-hidden="true"></i>
+                <button type="button" class="rls-vn-logbtn" data-tip="${escapeHtml(t('scene_log'))}" aria-label="${escapeHtml(t('scene_log'))}"><i class="fa-solid fa-scroll"></i><span>${escapeHtml(t('scene_log'))}</span></button>
+                ${lensOk() ? B('rls-vn-cgbtn', 'fa-camera', 'cg_make') + `<button type="button" class="rls-vn-membtn" data-tip="${escapeHtml(t('cg_memories'))}" aria-label="${escapeHtml(t('cg_memories'))}"><i class="fa-solid fa-images"></i><span>${escapeHtml(t('cg_memories'))}</span></button>` : ''}
+            </span>
             ${B('rls-vn-close', 'fa-xmark', 'novel_exit')}
         </div>
+        <div class="rls-vn-barks" aria-live="polite" hidden></div>
         <div class="rls-vn-choices" hidden></div>
         <button type="button" class="rls-vn-box">
             <span class="rls-vn-paper" aria-hidden="true"></span>
@@ -4488,7 +4709,9 @@ function openNovel(fromId = null) {
             <span class="rls-vn-face" aria-hidden="true"></span>
             <span class="rls-vn-text"></span>
             <span class="rls-vn-foot"><span class="rls-vn-voice" role="button" tabindex="0" hidden><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span><span class="rls-vn-loot" role="button" tabindex="0" hidden><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><span class="rls-vn-count"></span><span class="rls-vn-next">▼</span></span>
+            <span class="rls-vn-autobar" aria-hidden="true"></span>
         </button>
+        <div class="rls-vn-pending" aria-live="polite" hidden></div>
         <form class="rls-vn-say">
             <textarea rows="1" class="rls-vn-input" placeholder="${escapeHtml(t('novel_say'))}" aria-label="${escapeHtml(t('novel_say'))}"></textarea>
             <button type="submit" class="rls-vn-send" title="${escapeHtml(t('novel_send'))}" aria-label="${escapeHtml(t('novel_send'))}"><i class="fa-solid fa-paper-plane"></i></button>
@@ -4497,9 +4720,10 @@ function openNovel(fromId = null) {
     const $q = sel => ov.querySelector(sel);
     const box = $q('.rls-vn-box'), plate = $q('.rls-vn-plate'), txt = $q('.rls-vn-text'), count = $q('.rls-vn-count');
     const stage = $q('.rls-vn-stage'), input = $q('.rls-vn-input'), choices = $q('.rls-vn-choices'), log = $q('.rls-vn-log'), list = $q('.rls-vn-loglist');
+    const atmoEl = $q('.rls-vn-atmo'), barksEl = $q('.rls-vn-barks'), autoBar = $q('.rls-vn-autobar'), autoBtn = $q('.rls-vn-auto');
     // follow: the reader is with the newest message, so a new one is played as it comes;
     // reading back in the log or with ← stops that until they come back to the newest
-    const N = novel = { ov, steps: [], start: new Map(), idx: -1, sprites: {}, bg: '', timer: null, follow: true, waitReply: 0, back: NOVEL_BACK, tried: new Set(), ahead: false, got: null };
+    const N = novel = { ov, steps: [], start: new Map(), idx: -1, sprites: {}, bg: '', timer: null, follow: true, waitReply: 0, back: NOVEL_BACK, tried: new Set(), ahead: false, got: null, barksOpen: null, autoOn: false, autoTimer: 0, autoWaitVoice: false, logVoiceK: -1, flashTimer: 0 };
     const me = () => getContext().name1 || name1;
     const loadSprites = async () => {
         const people = [...new Set(N.steps.filter(x => x.who !== '-' && x.who !== me()).map(x => x.who))].filter(w => !(w in N.sprites));
@@ -4589,7 +4813,7 @@ function openNovel(fromId = null) {
         const sig = list.map(h => h.id).join(',');
         if (bar.dataset.sig === sig) return;
         bar.dataset.sig = sig;
-        bar.innerHTML = list.map(h => `<button type="button" class="rls-vn-hudbtn" data-hud="${escapeHtml(h.id)}" title="${escapeHtml(t(h.key))}" aria-label="${escapeHtml(t(h.key))}"><i class="fa-solid ${h.icon}"></i><span>${escapeHtml(t(h.key))}</span></button>`).join('');
+        bar.innerHTML = list.map(h => `<button type="button" class="rls-vn-hudbtn" data-hud="${escapeHtml(h.id)}" data-tip="${escapeHtml(t(h.key))}" aria-label="${escapeHtml(t(h.key))}"><i class="fa-solid ${h.icon}"></i><span>${escapeHtml(t(h.key))}</span></button>`).join('');
     };
     $q('.rls-vn-hud').addEventListener('click', e => {
         const b0 = e.target.closest('[data-hud]');
@@ -4618,6 +4842,91 @@ function openNovel(fromId = null) {
     };
     // the vines stand either side of the name plate, whatever its length
     const plateSpan = () => requestAnimationFrame(() => { if (novel === N) ov.style.setProperty('--rls-plate-half', (plate.getBoundingClientRect().width / 2 + 2) + 'px'); });
+    const atmoSync = (sc) => {
+        if (!atmoEl) return;
+        const fx = atmoEl.querySelector('.rls-vn-atmo-fx');
+        const flashEl = atmoEl.querySelector('.rls-vn-atmo-flash');
+        const enabled = settings.novelAtmo !== false;
+        const hasContext = !!(sc || N.room);
+        if (!enabled || !hasContext) {
+            if (atmoEl.dataset.sig) {
+                atmoEl.dataset.sig = '';
+                delete atmoEl.dataset.phase;
+                delete atmoEl.dataset.precip;
+                atmoEl.classList.remove('indoors', 'warm', 'foggy');
+                if (fx) fx.innerHTML = '';
+                clearTimeout(N.flashTimer); N.flashTimer = 0;
+            }
+            return;
+        }
+        const s = parseNovelAtmo(sc, N.room ? N.room.room : '');
+        const sig = JSON.stringify([s.phase, s.precip, s.fog, s.intensity, s.wind, s.indoors, s.warm]);
+        if (atmoEl.dataset.sig === sig) return;
+        atmoEl.dataset.sig = sig;
+        atmoEl.dataset.phase = s.phase;
+        atmoEl.dataset.precip = s.precip;
+        atmoEl.classList.toggle('indoors', s.indoors);
+        atmoEl.classList.toggle('warm', s.warm);
+        atmoEl.classList.toggle('foggy', s.fog);
+        clearTimeout(N.flashTimer); N.flashTimer = 0;
+        if (!fx) return;
+        fx.innerHTML = '';
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const frag = document.createDocumentFragment();
+        const kCount = s.intensity === 'heavy' ? 1.35 : s.intensity === 'light' ? 0.65 : 1;
+        if (s.precip === 'rain' || s.precip === 'storm') {
+            const total = s.indoors ? 14 : Math.round((s.precip === 'storm' ? 40 : 28) * kCount);
+            const skew = s.wind === 'strong' ? -14 : -7;
+            for (let i = 0; i < total; i++) {
+                const b = document.createElement('b');
+                const near = i % 3 === 0;
+                const lane = ((i + Math.random() * 0.85) / total) * 104 - 2;
+                const dur = near ? rnd(0.55, 0.85) : rnd(0.85, 1.35);
+                const h = near ? rnd(34, 58) : rnd(20, 36);
+                b.className = 'rls-atmo-drop' + (near ? ' near' : '');
+                b.style.cssText = `left:${lane.toFixed(2)}%;height:${h.toFixed(0)}px;--skew:${skew}deg;animation-duration:${dur.toFixed(2)}s;animation-delay:-${rnd(0, 1.6).toFixed(2)}s;`;
+                frag.appendChild(b);
+            }
+            if (s.precip === 'storm' && !s.indoors && flashEl) {
+                const tickFlash = () => {
+                    if (novel !== N || !atmoEl || atmoEl.dataset.precip !== 'storm') return;
+                    if (!document.hidden && !ov.classList.contains('cg-on')) {
+                        flashEl.classList.remove('fire');
+                        void flashEl.offsetWidth;
+                        flashEl.classList.add('fire');
+                    }
+                    N.flashTimer = setTimeout(tickFlash, 14000 + Math.random() * 12000);
+                };
+                N.flashTimer = setTimeout(tickFlash, 6000 + Math.random() * 8000);
+            }
+        } else if (s.precip === 'snow' && !s.indoors) {
+            const total = Math.round(28 * kCount);
+            for (let i = 0; i < total; i++) {
+                const b = document.createElement('b');
+                const near = i % 4 === 0;
+                const lane = ((i + Math.random() * 0.85) / total) * 104 - 2;
+                const sz = near ? rnd(4.5, 7) : rnd(2.5, 4.5);
+                const dur = near ? rnd(6, 9.5) : rnd(9.5, 14);
+                const dx = (s.wind === 'strong' ? 12 : 4) * (Math.random() < 0.5 ? -1 : 1);
+                b.className = 'rls-atmo-flake' + (near ? ' near' : '');
+                b.style.cssText = `left:${lane.toFixed(2)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--dx:${dx.toFixed(1)}vw;animation-duration:${dur.toFixed(2)}s;animation-delay:-${rnd(0, 12).toFixed(2)}s;`;
+                frag.appendChild(b);
+            }
+        } else {
+            const total = s.warm ? 14 : 10;
+            for (let i = 0; i < total; i++) {
+                const b = document.createElement('b');
+                const lane = ((i + Math.random() * 0.85) / total) * 96 + 2;
+                const sz = rnd(2.2, 4.4);
+                const dur = rnd(9, 16);
+                const dx = rnd(-4, 4);
+                b.className = 'rls-atmo-mote';
+                b.style.cssText = `left:${lane.toFixed(2)}%;top:${rnd(35, 92).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;--dx:${dx.toFixed(1)}vw;animation-duration:${dur.toFixed(2)}s;animation-delay:-${rnd(0, 10).toFixed(2)}s;`;
+                frag.appendChild(b);
+            }
+        }
+        fx.appendChild(frag);
+    };
     // the small plate in the corner: time, day, place, weather — each one only if wanted and known
     const infoSync = () => {
         const el = $q('.rls-vn-info');
@@ -4636,6 +4945,7 @@ function openNovel(fromId = null) {
                 break;
             }
         }
+        atmoSync(sc);
         const time = want.time !== false && sc && sc.time ? String(sc.time) : '';
         // the date as the Scene Card wrote it (its "day" is only the first number in that date: 3 March was "Day 3")
         const day = want.date !== false && sc ? String(sc.date || (sc.day ? t('info_day_n', { n: sc.day }) : '')) : '';
@@ -4719,6 +5029,8 @@ function openNovel(fromId = null) {
             choices.appendChild(b);
         }
         choices.hidden = !choices.children.length;
+        ov.classList.toggle('has-choices', !choices.hidden);
+        if (!choices.hidden && N.autoOn) clearAutoTimer();
     };
     const syncBar = () => {
         hudBuild(); infoSync(); fightSync();
@@ -4774,6 +5086,145 @@ function openNovel(fromId = null) {
         if (N.memOpen) memRender();
     };
     document.addEventListener('rpg:lens-scene', N.onLensScene);
+    const hideBtn = $q('.rls-vn-hide');
+    const clearAutoTimer = () => {
+        clearTimeout(N.autoTimer); N.autoTimer = 0;
+        N.autoWaitVoice = false;
+        if (autoBar) { autoBar.style.transition = 'none'; autoBar.style.transform = 'scaleX(0)'; }
+    };
+    const canAutoAdvance = () => {
+        if (!N.autoOn || novel !== N || document.hidden) return false;
+        if (!log.hidden || !mem.hidden || ov.querySelector('.rls-vn-mem-view')) return false;
+        if (ov.classList.contains('under') || ov.classList.contains('ui-hidden') || !choices.hidden) return false;
+        if (document.activeElement === input) return false;
+        return N.idx >= 0 && N.idx < N.steps.length - 1;
+    };
+    const autoStep = () => {
+        clearAutoTimer();
+        if (!canAutoAdvance()) return;
+        show(N.idx + 1, false, true);
+    };
+    const scheduleAuto = () => {
+        clearAutoTimer();
+        if (!canAutoAdvance()) return;
+        const st0 = N.steps[N.idx];
+        const voicedNow = voiceEl.classList.contains('busy') || voiceEl.classList.contains('on') || (settings.voiceAuto && voiceCanSpeak(st0));
+        if (voicedNow) {
+            N.autoWaitVoice = true;
+            return;
+        }
+        const plain = voiceText((st0.parts || []).map(x => x.text).join(' '));
+        const ms = Math.max(2200, Math.min(11000, 1400 + plain.length * 48));
+        if (autoBar && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            autoBar.style.transition = 'none';
+            autoBar.style.transform = 'scaleX(0)';
+            void autoBar.offsetWidth;
+            autoBar.style.transition = `transform ${ms}ms linear`;
+            autoBar.style.transform = 'scaleX(1)';
+        }
+        N.autoTimer = setTimeout(autoStep, ms);
+    };
+    const setAuto = on => {
+        const nextOn = !!on;
+        if (N.autoOn === nextOn && !nextOn) { clearAutoTimer(); return; }
+        N.autoOn = nextOn;
+        ov.classList.toggle('auto-on', nextOn);
+        autoBtn.classList.toggle('on', nextOn);
+        autoBtn.setAttribute('aria-pressed', nextOn ? 'true' : 'false');
+        const lab = t(nextOn ? 'novel_auto_on' : 'novel_auto');
+        autoBtn.dataset.tip = lab; autoBtn.setAttribute('aria-label', lab);
+        if (nextOn) scheduleAuto(); else clearAutoTimer();
+    };
+    const setUiHidden = on => {
+        const hide = !!on;
+        ov.classList.toggle('ui-hidden', hide);
+        hideBtn.classList.toggle('on', hide);
+        if (hide) clearAutoTimer();
+        else if (N.autoOn) scheduleAuto();
+    };
+    autoBtn.addEventListener('click', e => { e.stopPropagation(); setAuto(!N.autoOn); });
+    hideBtn.addEventListener('click', e => { e.stopPropagation(); setUiHidden(!ov.classList.contains('ui-hidden')); });
+    ov.addEventListener('click', e => {
+        if (!ov.classList.contains('ui-hidden')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setUiHidden(false);
+    }, true);
+    const syncBarks = () => {
+        if (!barksEl) return;
+        const cur = N.steps[N.idx];
+        if (!cur) { barksEl.hidden = true; barksEl.dataset.sig = ''; barksEl.innerHTML = ''; return; }
+        const msg = (getContext().chat || [])[cur.mid];
+        const barks = (msg && msg.extra && Array.isArray(msg.extra.rls_barks) && (msg.extra.rls_swipe ?? 0) === (msg.swipe_id ?? 0))
+            ? msg.extra.rls_barks : [];
+        if (!barks.length) { barksEl.hidden = true; barksEl.dataset.sig = ''; barksEl.innerHTML = ''; return; }
+        const expanded = N.barksOpen === null ? window.innerWidth > 700 : !!N.barksOpen;
+        const sig = JSON.stringify([cur.mid, msg?.swipe_id ?? 0, expanded, barks.map(b => [b.name, b.kind, b.text, b.action || ''])]);
+        barksEl.hidden = false;
+        if (barksEl.dataset.sig === sig) return;
+        barksEl.dataset.sig = sig;
+        if (!expanded) {
+            const seen = new Set(), avas = [];
+            barks.forEach(b => { if (b && b.name && !seen.has(b.name) && avas.length < 3) { seen.add(b.name); avas.push(avatarHtml(b.name)); } });
+            barksEl.innerHTML = `<button type="button" class="rls-vn-barks-pill" aria-expanded="false" title="${escapeHtml(t('novel_barks_pill', { n: barks.length }))}"><span class="rls-vn-barks-avas">${avas.join('')}</span><span>${escapeHtml(t('novel_barks_pill', { n: barks.length }))}</span></button>`;
+            return;
+        }
+        const cards = barks.map((b, i) => {
+            const think = b.kind === 'think', whisper = b.kind === 'whisper';
+            let hue = 0; for (const ch of String(b.name || '')) hue = (hue * 31 + ch.charCodeAt(0)) % 360;
+            return `<div class="rls-vn-bark${think ? ' think' : ''}${whisper ? ' whisper' : ''}" data-i="${i}" style="--rls-hue:${hue}">
+                <div class="rls-vn-bark-head">${avatarHtml(b.name)}<span class="rls-vn-bark-name">${escapeHtml(b.name)}${think ? ' 💭' : ''}${whisper ? ' 🗨' : ''}</span><span class="rls-vn-bark-acts"><button type="button" class="rls-vn-bark-reply" title="${escapeHtml(t('bark_reply_title', { name: b.name }))}" aria-label="${escapeHtml(t('bark_reply_title', { name: b.name }))}"><i class="fa-solid fa-comment"></i></button><button type="button" class="rls-vn-bark-regen" title="${escapeHtml(t('bark_regen_title'))}" aria-label="${escapeHtml(t('bark_regen_title'))}"><i class="fa-solid fa-rotate"></i></button><button type="button" class="rls-vn-bark-del" title="${escapeHtml(t('bark_del_title'))}" aria-label="${escapeHtml(t('bark_del_title'))}"><i class="fa-solid fa-xmark"></i></button></span></div>
+                ${b.action ? `<div class="rls-vn-bark-act">*${escapeHtml(b.action)}*</div>` : ''}
+                <div class="rls-vn-bark-txt">${think ? '<i>' : ''}${miniMd(b.text)}${think ? '</i>' : ''}</div>
+            </div>`;
+        }).join('');
+        barksEl.innerHTML = `<div class="rls-vn-barks-head"><button type="button" class="rls-vn-barks-min" aria-expanded="true" title="${escapeHtml(t('novel_barks_hide'))}" aria-label="${escapeHtml(t('novel_barks_hide'))}"><i class="fa-solid fa-chevron-right"></i></button></div><div class="rls-vn-barks-list">${cards}</div>`;
+    };
+    N.syncBarks = syncBarks;
+    barksEl.addEventListener('click', e => {
+        e.stopPropagation();
+        if (e.target.closest('.rls-vn-barks-pill')) { N.barksOpen = true; syncBarks(); return; }
+        if (e.target.closest('.rls-vn-barks-min')) { N.barksOpen = false; syncBarks(); return; }
+        const card = e.target.closest('.rls-vn-bark');
+        if (!card) return;
+        const i = Number(card.dataset.i);
+        const cur = N.steps[N.idx];
+        const msg = cur ? (getContext().chat || [])[cur.mid] : null;
+        const b = msg && msg.extra && Array.isArray(msg.extra.rls_barks) ? msg.extra.rls_barks[i] : null;
+        if (!b) return;
+        if (e.target.closest('.rls-vn-bark-reply')) {
+            setAuto(false);
+            const isNpc = !characters.some(c => c.name === b.name);
+            let quote = '';
+            if (settings.quoteReply && b.text && b.kind !== 'think') {
+                const qt = String(b.text).slice(0, 160).replace(/\|/g, '¦');
+                quote = settings.language === 'ru'
+                    ? `(${b.name}${b.kind === 'whisper' ? ', шёпотом' : ''}: «${qt}») `
+                    : `(${b.name}${b.kind === 'whisper' ? ', whispering' : ''}: "${qt}") `;
+            }
+            const addr = isNpc
+                ? (settings.language === 'ru' ? `*обращаясь к ${b.name}* ` : `*turning to ${b.name}* `)
+                : `${b.name}, `;
+            const curVal = input.value ? input.value + ' ' : '';
+            input.value = curVal + quote + addr;
+            fit();
+            input.focus({ preventScroll: true });
+            input.setSelectionRange(input.value.length, input.value.length);
+            return;
+        }
+        if (e.target.closest('.rls-vn-bark-regen')) {
+            card.classList.add('busy');
+            regenOneBark(cur.mid, i);
+            return;
+        }
+        if (e.target.closest('.rls-vn-bark-del')) {
+            msg.extra.rls_barks.splice(i, 1);
+            saveScene();
+            renderBarks(cur.mid);
+            updateInjection();
+            syncBarks();
+        }
+    });
     const show = (k, quiet = false, byHand = false) => {
         syncBg(); syncBar();
         if (!N.steps.length) {
@@ -4812,14 +5263,15 @@ function openNovel(fromId = null) {
         box.classList.toggle('waiting', end && stBusy());
         box.classList.toggle('end', end);
         count.textContent = end ? '' : `${k + 1} / ${N.steps.length}`;
-        syncSplitting(); syncLoot();
+        syncSplitting(); syncLoot(); syncBarks();
         // a new line: what was being said stops; with «voice each line» on, the new one is said
         if (moved) { voiceStop(); if (!quiet && settings.voiceAuto && voiceCanSpeak(st0)) voiceSpeak(st0); }
         voiceSync();
         readAhead();
         list.querySelectorAll('.rls-vn-logrow.cur').forEach(x => x.classList.remove('cur'));
-        const row = list.querySelector(`[data-k="${k}"]`); if (row) row.classList.add('cur');
+        const row = list.querySelector(`.rls-vn-logrow[data-k="${k}"]`); if (row) row.classList.add('cur');
         syncChoices();
+        if (N.autoOn) scheduleAuto();
     };
     /* Reading back through the chat: the reply on screen and the next two are split by roles ahead of
        you, one at a time, so an old chat reads as a novel without pressing the button on each reply.
@@ -4860,16 +5312,35 @@ function openNovel(fromId = null) {
         voiceEl.hidden = !can;
         const lab = t(voiceEl.classList.contains('on') || voiceEl.classList.contains('busy') ? 'voice_stop' : 'voice_btn');
         if (voiceEl.title !== lab) { voiceEl.title = lab; voiceEl.setAttribute('aria-label', lab); }
+        list.querySelectorAll('.rls-vn-logvoice').forEach(b => {
+            const k = Number(b.dataset.k);
+            b.hidden = !voiceCanSpeak(N.steps[k]);
+        });
     };
     N.voiceSync = voiceSync;
     const voiceGo = () => {
         if (voiceEl.classList.contains('on') || voiceEl.classList.contains('busy')) { voiceStop(); return; }
+        N.logVoiceK = -1;
         voiceSpeak(N.steps[N.idx]);
     };
     N.onVoice = e => {
         const st2 = e && e.detail && e.detail.state;
-        voiceEl.classList.toggle('busy', st2 === 'load');
-        voiceEl.classList.toggle('on', st2 === 'play');
+        const forLog = N.logVoiceK >= 0;
+        voiceEl.classList.toggle('busy', !forLog && st2 === 'load');
+        voiceEl.classList.toggle('on', !forLog && st2 === 'play');
+        list.querySelectorAll('.rls-vn-logvoice').forEach(b => {
+            const hit = forLog && Number(b.dataset.k) === N.logVoiceK;
+            b.classList.toggle('busy', hit && st2 === 'load');
+            b.classList.toggle('on', hit && st2 === 'play');
+        });
+        if (st2 === 'idle') {
+            N.logVoiceK = -1;
+            if (N.autoOn && N.autoWaitVoice) {
+                N.autoWaitVoice = false;
+                clearTimeout(N.autoTimer);
+                N.autoTimer = setTimeout(autoStep, 650);
+            }
+        }
         voiceSync();
     };
     document.addEventListener('rls:voice', N.onVoice);
@@ -4947,7 +5418,7 @@ function openNovel(fromId = null) {
         const curMid = cur ? cur.mid : null, curOff = cur ? N.idx - N.start.get(cur.mid) : 0;
         const tl = novelTimeline(N.back);
         N.steps = tl.steps; N.start = tl.start;
-        list.innerHTML = (hasEarlier() ? `<button type="button" class="rls-vn-logrow rls-vn-earlier" data-earlier="1"><i class="fa-solid fa-angles-up"></i> ${escapeHtml(t('novel_earlier'))}</button>` : '') + N.steps.map((st0, k) => `<button type="button" class="rls-vn-logrow ${st0.kind}${st0.user ? ' mine' : ''}" data-k="${k}"><span class="rls-vn-logwho">${escapeHtml(st0.who === '-' ? '—' : st0.who)}</span><span class="rls-vn-logtext">${stepHtml(st0)}</span></button>`).join('');
+        list.innerHTML = (hasEarlier() ? `<button type="button" class="rls-vn-logrow rls-vn-earlier" data-earlier="1"><i class="fa-solid fa-angles-up"></i> ${escapeHtml(t('novel_earlier'))}</button>` : '') + N.steps.map((st0, k) => `<div class="rls-vn-logitem"><button type="button" class="rls-vn-logrow ${st0.kind}${st0.user ? ' mine' : ''}" data-k="${k}"><span class="rls-vn-logwho">${escapeHtml(st0.who === '-' ? '—' : st0.who)}</span><span class="rls-vn-logtext">${stepHtml(st0)}</span></button><button type="button" class="rls-vn-logvoice" data-k="${k}" title="${escapeHtml(t('voice_btn'))}" aria-label="${escapeHtml(t('voice_btn'))}"${voiceCanSpeak(st0) ? '' : ' hidden'}><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button></div>`).join('');
         let k;
         const onMine = !!(cur && cur.user && playFrom != null && playFrom > cur.mid);   // you sent a line and wait: the answer to it plays
         if (playFrom != null && N.start.has(playFrom) && (N.follow || N.idx < 0 || onMine)) k = N.start.get(playFrom);
@@ -4958,10 +5429,22 @@ function openNovel(fromId = null) {
     };
     N.refresh = refresh;
     N.syncBar = syncBar;
-    const next = () => { if (!log.hidden) return; if (N.idx < N.steps.length - 1) show(N.idx + 1, false, true); else { N.follow = true; syncChoices(); if (choices.hidden) input.focus({ preventScroll: true }); } };   // never scroll SillyTavern's page under the novel
-    const prev = () => { if (!log.hidden) return; if (N.idx === 0 && earlier() && N.idx > 0) { show(N.idx - 1, false, true); return; } if (N.idx > 0) show(N.idx - 1, false, true); };
-    const toggleLog = on => { log.hidden = !on; $q('.rls-vn-logbtn').classList.toggle('on', on); if (on) { const row = list.querySelector('.cur'); if (row) { /* only the list scrolls: scrollIntoView moved the whole page and left a grey strip under it */ const lr = list.getBoundingClientRect(), rr = row.getBoundingClientRect(); list.scrollTop += (rr.top - lr.top) - (list.clientHeight - rr.height) / 2; } } };
-    list.addEventListener('click', e => { if (e.target.closest('[data-earlier]')) { e.stopPropagation(); const topMid = N.steps[0] && N.steps[0].mid; earlier(); const r0 = topMid != null && N.start.has(topMid) && list.querySelector(`[data-k="${N.start.get(topMid)}"]`); if (r0) list.scrollTop = r0.offsetTop - list.offsetTop - 8; return; } const row = e.target.closest('.rls-vn-logrow'); if (!row) return; toggleLog(false); show(Number(row.dataset.k), false, true); box.focus(); });
+    const next = () => { if (!log.hidden || !mem.hidden) return; if (N.idx < N.steps.length - 1) show(N.idx + 1, false, true); else { N.follow = true; syncChoices(); if (choices.hidden) input.focus({ preventScroll: true }); } };   // never scroll SillyTavern's page under the novel
+    const prev = () => { if (!log.hidden || !mem.hidden) return; if (N.autoOn) setAuto(false); if (N.idx === 0 && earlier() && N.idx > 0) { show(N.idx - 1, false, true); return; } if (N.idx > 0) show(N.idx - 1, false, true); };
+    const toggleLog = on => { log.hidden = !on; $q('.rls-vn-logbtn').classList.toggle('on', on); if (on) { clearAutoTimer(); const row = list.querySelector('.cur'); if (row) { /* only the list scrolls: scrollIntoView moved the whole page and left a grey strip under it */ const lr = list.getBoundingClientRect(), rr = row.getBoundingClientRect(); list.scrollTop += (rr.top - lr.top) - (list.clientHeight - rr.height) / 2; } } else if (N.autoOn) scheduleAuto(); };
+    list.addEventListener('click', e => {
+        const vb = e.target.closest('.rls-vn-logvoice');
+        if (vb) {
+            e.stopPropagation();
+            const k = Number(vb.dataset.k);
+            if (vb.classList.contains('on') || vb.classList.contains('busy')) { voiceStop(); return; }
+            if (N.steps[k]) { N.logVoiceK = k; voiceSpeak(N.steps[k]); }
+            return;
+        }
+        if (e.target.closest('[data-earlier]')) { e.stopPropagation(); const topMid = N.steps[0] && N.steps[0].mid; earlier(); const r0 = topMid != null && N.start.has(topMid) && list.querySelector(`.rls-vn-logrow[data-k="${N.start.get(topMid)}"]`); if (r0) list.scrollTop = r0.offsetTop - list.offsetTop - 8; return; }
+        const row = e.target.closest('.rls-vn-logrow'); if (!row) return;
+        toggleLog(false); if (N.autoOn) setAuto(false); show(Number(row.dataset.k), false, true); box.focus();
+    });
     $q('.rls-vn-logbtn').addEventListener('click', e => { e.stopPropagation(); toggleLog(log.hidden); });
     $q('.rls-vn-close').addEventListener('click', e => { e.stopPropagation(); closeNovel(true); });
     // (1.9.0) a CG of the moment on screen, by hand
@@ -5002,11 +5485,11 @@ function openNovel(fromId = null) {
         const r = roomOfMid(id);
         return { quote, meta: [say && say.who !== '-' ? say.who : (m && m.name) || '', r ? r.room : ''].filter(Boolean).join(' · ') };
     };
-    $q('.rls-vn-membtn')?.addEventListener('click', e => { e.stopPropagation(); N.memOpen = true; mem.hidden = false; memRender(); });
+    $q('.rls-vn-membtn')?.addEventListener('click', e => { e.stopPropagation(); clearAutoTimer(); N.memOpen = true; mem.hidden = false; memRender(); });
     mem.addEventListener('click', async e => {
         e.stopPropagation();
         const x = e.target.closest('.rls-vn-mem-x');
-        if (x) { N.memOpen = false; mem.hidden = true; return; }
+        if (x) { N.memOpen = false; mem.hidden = true; if (N.autoOn) scheduleAuto(); return; }
         if (e.target.closest('.rls-vn-mem-draw')) { N.memOpen = false; mem.hidden = true; $q('.rls-vn-cgbtn')?.click(); return; }
         const pic = e.target.closest('.rls-vn-mem-pic');
         if (pic) { const id = Number(pic.dataset.id); N.memOpen = false; mem.hidden = true; const k = N.start.get(id); if (k != null) show(k, false, true); else { const v = document.createElement('div'); v.className = 'rls-vn-mem-view'; v.innerHTML = `<img src="${escapeHtml(pic.querySelector('img').src)}" alt="">`; v.addEventListener('click', () => v.remove()); ov.appendChild(v); } return; }
@@ -5032,19 +5515,63 @@ function openNovel(fromId = null) {
     voiceEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); voiceGo(); } });
     stage.addEventListener('click', next);
     // a line of your own: SillyTavern's own box and button send it, as if typed there
+    const pendEl = $q('.rls-vn-pending');
+    const syncPending = () => {
+        if (novel !== N || !pendEl) return;
+        const inv = window.RPG && window.RPG.inventory;
+        const list = (inv && typeof inv.pending === 'function' && (!inv.isEnabled || inv.isEnabled())) ? (inv.pending() || []) : [];
+        if (!list.length) {
+            pendEl.innerHTML = '';
+            pendEl.hidden = true;
+            ov.classList.remove('has-pending');
+            return;
+        }
+        pendEl.innerHTML = list.map(p => {
+            const icon = (inv && typeof inv.itemIcon === 'function') ? inv.itemIcon(p.type) : 'fa-box-open';
+            const tip = p.kind === 'roll' && typeof p.chance === 'number' ? `${p.name} (${p.chance}%)` : p.name;
+            return `<span class="rls-vn-pchip" data-key="${escapeHtml(p.key)}" title="${escapeHtml(tip)}"><i class="fa-solid ${escapeHtml(icon)}" aria-hidden="true"></i><span class="rls-vn-pname">${escapeHtml(p.name)}</span><button type="button" class="rls-vn-px" title="${escapeHtml(t('pending_remove'))}" aria-label="${escapeHtml(t('pending_remove'))}: ${escapeHtml(p.name)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`;
+        }).join('');
+        pendEl.hidden = false;
+        ov.classList.add('has-pending');
+    };
+    pendEl.addEventListener('click', e => {
+        const btn = e.target.closest('.rls-vn-px');
+        if (!btn) return;
+        e.preventDefault(); e.stopPropagation();
+        const chip = btn.closest('.rls-vn-pchip');
+        const inv = window.RPG && window.RPG.inventory;
+        if (chip && inv && typeof inv.removePending === 'function') {
+            inv.removePending(chip.dataset.key);
+            syncPending();
+        }
+    });
+    const onSettingsUpd = () => { if (novel === N) { hudBuild(); syncPending(); } };
+    window.addEventListener('rpg:pending-items', syncPending);
+    if (event_types.SETTINGS_UPDATED) eventSource.on(event_types.SETTINGS_UPDATED, onSettingsUpd);
+    N.offPending = () => {
+        window.removeEventListener('rpg:pending-items', syncPending);
+        if (event_types.SETTINGS_UPDATED) eventSource.removeListener(event_types.SETTINGS_UPDATED, onSettingsUpd);
+    };
+    syncPending();
     const fit = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
     input.addEventListener('input', fit);
+    input.addEventListener('focus', () => { if (N.autoOn) setAuto(false); });
     $q('.rls-vn-say').addEventListener('submit', e => {
         e.preventDefault();
         const words = input.value.trim();
-        if (!words) { next(); return; }
+        const inv = window.RPG && window.RPG.inventory;
+        const hasPend = !!(inv && typeof inv.pending === 'function' && inv.pending().length);
+        if (!words && !hasPend) { next(); return; }
         if (stBusy() || N.waitReply > 0) { toastr.info(t('novel_busy')); return; }
         const ta = document.getElementById('send_textarea'), send = document.getElementById('send_but');
         if (!ta || !send) return;
+        const pendTxt = (inv && typeof inv.consumePendingText === 'function') ? inv.consumePendingText() : '';
+        const payload = [words, pendTxt].filter(Boolean).join('\n');
         N.follow = true;
-        $(ta).val(words).trigger('input');
+        $(ta).val(payload).trigger('input');
         send.click();
         input.value = ''; fit();
+        syncPending();
         box.focus({ preventScroll: true });
     });
     input.addEventListener('keydown', e => {
@@ -5053,15 +5580,42 @@ function openNovel(fromId = null) {
     const onKey = e => {
         if (novel !== N) return;
         if (ov.classList.contains('under')) return;   // a window of the suite is over the novel: its keys are its own
-        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest?.('.rls-vn-loot')) { e.preventDefault(); e.stopPropagation(); lootGo(); return; }
+        const memView = ov.querySelector('.rls-vn-mem-view');
         const typing = e.target && (e.target === input || e.target.closest?.('input, textarea, select, [contenteditable="true"]'));
-        if (e.key === 'Escape') { e.preventDefault(); if (!log.hidden) toggleLog(false); else if (typing) input.blur(); else closeNovel(true); return; }
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            if (memView) memView.remove();
+            else if (!mem.hidden) { N.memOpen = false; mem.hidden = true; if (N.autoOn) scheduleAuto(); }
+            else if (ov.classList.contains('ui-hidden')) setUiHidden(false);
+            else if (!log.hidden) toggleLog(false);
+            else if (typing) input.blur();
+            else closeNovel(true);
+            return;
+        }
+        if (memView || !mem.hidden) return;
+        if (!typing && e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault(); e.stopPropagation();
+            setUiHidden(!ov.classList.contains('ui-hidden'));
+            return;
+        }
+        if (ov.classList.contains('ui-hidden')) {
+            if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); setUiHidden(false); }
+            return;
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest?.('.rls-vn-loot')) { e.preventDefault(); e.stopPropagation(); lootGo(); return; }
         if (typing || !log.hidden || !ov.contains(document.activeElement) && document.activeElement !== document.body) return;
+        if (e.code === 'KeyA' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); e.stopPropagation(); setAuto(!N.autoOn); return; }
         if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') { e.preventDefault(); e.stopPropagation(); next(); }
         else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); e.stopPropagation(); prev(); }
     };
+    const onVis = () => {
+        if (novel !== N) return;
+        if (document.hidden) clearAutoTimer();
+        else if (N.autoOn) scheduleAuto();
+    };
     document.addEventListener('keydown', onKey, true);
-    N.off = () => document.removeEventListener('keydown', onKey, true);
+    document.addEventListener('visibilitychange', onVis);
+    N.off = () => { document.removeEventListener('keydown', onKey, true); document.removeEventListener('visibilitychange', onVis); };
     // what changes outside the chat's events: the room, Map's choices arriving, the stop button
     N.timer = setInterval(() => {
         if (novel !== N || document.hidden) return;
@@ -5098,11 +5652,14 @@ function closeNovel(byHand = false) {
     const N = novel;
     novel = null;
     N.off && N.off();
+    N.offPending && N.offPending();
     if (N.onLensScene) document.removeEventListener('rpg:lens-scene', N.onLensScene);
     if (N.onVoice) document.removeEventListener('rls:voice', N.onVoice);
     voiceStop();
     clearInterval(N.timer);
     clearInterval(N.underTimer);
+    clearTimeout(N.autoTimer);
+    clearTimeout(N.flashTimer);
     clearTimeout(N.cardTimer);
     clearTimeout(N.gotWait); clearTimeout(N.gotOff);
     N.ov.classList.add('out');
@@ -5378,23 +5935,36 @@ jQuery(() => {
     renderRosterButton();
     initLayer();
     novelMenuItem();   // the wand menu: "Novel mode" (SillyTavern builds that menu late: again once the app is ready)
-    if (event_types.APP_READY) eventSource.on(event_types.APP_READY, novelMenuItem);
+    if (event_types.APP_READY) eventSource.on(event_types.APP_READY, () => { novelMenuItem(); voiceDedupeSaved(); paintVoiceCast(); });
     setTimeout(novelMenuItem, 1500);
 
-    // keep the floating bubbles glued to their messages (same trio as the thought bubbles)
-    const chatElement = document.getElementById('chat');
-    if (chatElement) {
-        chatElement.addEventListener('scroll', syncBubbles, { passive: true });
-        const observer = new MutationObserver(syncBubbles);
-        observer.observe(chatElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
-    }
-    window.addEventListener('resize', syncBubbles, { passive: true });
+    // keep the floating bubbles glued to their messages (coalesced per animation frame)
+    let syncRaf = 0, chatObs = null, chatObsTarget = null;
+    const scheduleSyncBubbles = () => {
+        if (syncRaf) return;
+        syncRaf = requestAnimationFrame(() => { syncRaf = 0; syncBubbles(); });
+    };
+    const bindChatObserver = () => {
+        const el = document.getElementById('chat');
+        if (!el || el === chatObsTarget) return;
+        if (chatObs) { try { chatObs.disconnect(); } catch (e) { /* gone */ } }
+        if (chatObsTarget) chatObsTarget.removeEventListener('scroll', scheduleSyncBubbles);
+        chatObsTarget = el;
+        el.addEventListener('scroll', scheduleSyncBubbles, { passive: true });
+        chatObs = new MutationObserver(scheduleSyncBubbles);
+        chatObs.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    };
+    bindChatObserver();
+    window.addEventListener('resize', scheduleSyncBubbles, { passive: true });
 
     // Meanwhile — first, so the reply is marked before the barks, the turn and the room look at it
     eventSource.on(event_types.MESSAGE_RECEIVED, (id) => { try { cutOnReply(Number(id)); } catch (e) { console.warn('[Living Scene] cutaway', e); } });
     eventSource.on(event_types.GENERATION_STARTED, (type) => { try { cutOnGenerate(type); } catch (e) { } });
     ['MESSAGE_SENT', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'CHAT_CHANGED'].forEach(k => { if (event_types[k]) eventSource.on(event_types[k], () => { if (k === 'CHAT_CHANGED') { cutDisarm(); cutPick.clear(); } setTimeout(() => { try { cutNotes(); } catch (e) { } }, 50); }); });
     eventSource.on(event_types.CHAT_CHANGED, () => {
+        bindChatObserver();
+        voiceDedupeSaved();
+        paintVoiceCast();
         $('#rls-roster').removeClass('visible');
         clearAllBubbles();
         renderRosterButton();
