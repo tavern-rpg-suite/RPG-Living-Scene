@@ -1482,7 +1482,7 @@ body.rls-novel-on:not(:has(.rls-vn.under)) #rsc-wx * { animation-play-state: pau
 }
 
 /* ============================================================
-   SUITE-THEMED ROSTER (#rls-roster) & CHAT BUBBLES (.rls-chip)
+   SUITE-THEMED ROSTER (#rls-roster)
    ============================================================ */
 
 /* Neutral (wax) refined velvet-gilt look */
@@ -1503,21 +1503,6 @@ body.rls-novel-on:not(:has(.rls-vn.under)) #rsc-wx * { animation-play-state: pau
 #rls-roster .rls-cut-go { background: rgba(201, 166, 92, 0.2); border-color: rgba(201, 166, 92, 0.5); color: #f6ead2; }
 #rls-roster .rls-cut-go:hover:not([disabled]) { background: rgba(201, 166, 92, 0.35); border-color: #f3d48a; }
 #rls-roster .rls-cut-go[disabled] { opacity: 0.78; background: rgba(201, 166, 92, 0.14); color: #e2d1ae; }
-
-.rls-chip {
-    background: linear-gradient(145deg, rgba(30, 24, 42, 0.88), rgba(16, 13, 25, 0.94));
-    border: 1px solid hsla(var(--rls-hue, 260), 60%, 72%, 0.34);
-    border-left: 3px solid hsl(var(--rls-hue, 260), 70%, 72%);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.rls-chip.right { border-left: 1px solid hsla(var(--rls-hue, 260), 60%, 72%, 0.34); border-right: 3px solid hsl(var(--rls-hue, 260), 70%, 72%); }
-.rls-chip.collapsed { border-left-width: 1px; border-right-width: 1px; }
-.rls-chip .rls-ava { border-color: hsla(var(--rls-hue, 260), 70%, 78%, 0.65); }
-.rls-chip .rls-name { color: hsl(var(--rls-hue, 260), 80%, 82%); }
-.rls-chip.think { background: linear-gradient(145deg, rgba(24, 38, 64, 0.88), rgba(14, 22, 38, 0.94)); border-style: dashed; border-left-style: solid; border-color: rgba(140, 190, 255, 0.42); }
-.rls-chip.think.right { border-left-style: dashed; border-right-style: solid; }
-.rls-chip.think .rls-name { color: #9ecfff; }
-.rls-chip.whisper { background: linear-gradient(145deg, rgba(36, 33, 50, 0.88), rgba(22, 20, 34, 0.94)); }
 
 /* DETECTIVE (det): pinned parchment dossier & evidence slips */
 html[data-rpgs-theme="det"] #rls-roster {
@@ -1553,29 +1538,6 @@ html[data-rpgs-theme="det"] #rls-roster .menu_button { background: rgba(255, 252
 html[data-rpgs-theme="det"] #rls-roster input.text_pole::placeholder { color: #6d5535; opacity: 1; }
 html[data-rpgs-theme="det"] #rls-roster .menu_button:hover { background: #8a2c23; color: #fbe9c5; }
 
-html[data-rpgs-theme="det"] .rls-chip {
-    border-radius: 3px;
-    background: repeating-linear-gradient(4deg, rgba(110, 80, 35, 0.035) 0 2px, transparent 2px 5px), linear-gradient(160deg, #f6efe0, #e6d5b2);
-    border: 1px solid rgba(110, 80, 35, 0.5);
-    border-left: 3px solid hsl(var(--rls-hue, 12), 55%, 36%);
-    color: #2b2014;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
-}
-html[data-rpgs-theme="det"] .rls-chip.right { border-left: 1px solid rgba(110, 80, 35, 0.5); border-right: 3px solid hsl(var(--rls-hue, 12), 55%, 36%); }
-html[data-rpgs-theme="det"] .rls-chip.collapsed { border-radius: 50%; border-left-width: 1px; border-right-width: 1px; }
-html[data-rpgs-theme="det"] .rls-chip.left::after { border-left-color: #d6c198; }
-html[data-rpgs-theme="det"] .rls-chip.right::after { border-right-color: #d6c198; }
-html[data-rpgs-theme="det"] .rls-chip .rls-name { font-family: 'RPGS PT Mono', 'PT Mono', monospace; color: #6f160d; text-shadow: none; }
-html[data-rpgs-theme="det"] .rls-chip .rls-text { color: #2b2014; text-shadow: none; }
-html[data-rpgs-theme="det"] .rls-chip .rls-action { color: #543e21; opacity: 1; }
-html[data-rpgs-theme="det"] .rls-chip .rls-acts i { color: #6f160d; }
-html[data-rpgs-theme="det"] .rls-chip .rls-ask-in { background: #fffdf6; color: #2b2014; border-color: rgba(110, 80, 35, 0.45); }
-html[data-rpgs-theme="det"] .rls-chip .rls-ask-send { color: #6f160d; }
-html[data-rpgs-theme="det"] .rls-chip.think { background: linear-gradient(160deg, #edf2f7, #dae3ee); border-style: dashed; border-color: #4a6580; }
-html[data-rpgs-theme="det"] .rls-chip.think .rls-name { color: #223c57; }
-html[data-rpgs-theme="det"] .rls-chip.whisper { background: linear-gradient(160deg, #efe4ca, #dfd0ad); }
-
 /* CUTE (cute): pastel grid stationery & die-cut sticker chips */
 html[data-rpgs-theme="cute"] #rls-roster {
     border-radius: 18px;
@@ -1609,29 +1571,6 @@ html[data-rpgs-theme="cute"] #rls-roster .menu_button { background: #fff; color:
 html[data-rpgs-theme="cute"] #rls-roster input.text_pole::placeholder { color: #76558a; opacity: 1; }
 html[data-rpgs-theme="cute"] #rls-roster .menu_button:hover { background: #e56b9c; color: #fff; border-color: #e56b9c; }
 
-html[data-rpgs-theme="cute"] .rls-chip {
-    border-radius: 16px;
-    background-color: #fff6fa;
-    background-image: linear-gradient(rgba(150, 130, 200, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 130, 200, .11) 1px, transparent 1px), linear-gradient(145deg, hsla(var(--rls-hue, 320), 75%, 92%, 0.55), #fff6fa);
-    background-size: 7px 7px, 7px 7px, 100% 100%;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px rgba(175, 130, 195, 0.35), 0 4px 14px rgba(60, 25, 80, 0.25);
-    color: #3f2350;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-}
-html[data-rpgs-theme="cute"] .rls-chip.collapsed { border-radius: 50%; }
-html[data-rpgs-theme="cute"] .rls-chip.left::after { border-left-color: #fff; }
-html[data-rpgs-theme="cute"] .rls-chip.right::after { border-right-color: #fff; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-name { font-family: 'RPGS Comfortaa', sans-serif; color: hsl(var(--rls-hue, 320), 66%, 26%); text-shadow: none; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-text { color: #3f2350; text-shadow: none; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-action { color: #634178; opacity: 1; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-acts i { color: #7c3563; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-ask-in { background: #fff; color: #3f2350; border-color: #d8bee6; }
-html[data-rpgs-theme="cute"] .rls-chip .rls-ask-send { color: #7c3563; }
-html[data-rpgs-theme="cute"] .rls-chip.think { background: #eef4ff; border-style: dashed; border-color: #8faee8; }
-html[data-rpgs-theme="cute"] .rls-chip.think .rls-name { color: #2f4b82; }
-html[data-rpgs-theme="cute"] .rls-chip.whisper { background: #fbf1fb; }
-
 /* MIDNIGHT GARDEN (dark): nocturnal indigo-plum & silver-lilac */
 html[data-rpgs-theme="dark"] #rls-roster {
     border-radius: 10px;
@@ -1649,17 +1588,6 @@ html[data-rpgs-theme="dark"] #rls-roster .rls-toggle.on { background: linear-gra
 html[data-rpgs-theme="dark"] #rls-roster .rls-cut-chip[aria-pressed="true"],
 html[data-rpgs-theme="dark"] #rls-roster .rls-cut-go { background: rgba(124, 98, 184, 0.45); border-color: #b7a6db; color: #f6f0ff; }
 html[data-rpgs-theme="dark"] #rls-roster .rls-cut-go[disabled] { opacity: 0.78; background: rgba(124, 98, 184, 0.25); color: #e4daff; }
-
-html[data-rpgs-theme="dark"] .rls-chip {
-    border-radius: 6px 14px 6px 14px;
-    background: linear-gradient(145deg, rgba(38, 30, 56, 0.93), rgba(19, 14, 30, 0.96));
-    border: 1px solid hsla(var(--rls-hue, 265), 55%, 72%, 0.45);
-    border-left: 3px solid hsl(var(--rls-hue, 265), 72%, 76%);
-    color: #efe6ff;
-}
-html[data-rpgs-theme="dark"] .rls-chip.right { border-left: 1px solid hsla(var(--rls-hue, 265), 55%, 72%, 0.45); border-right: 3px solid hsl(var(--rls-hue, 265), 72%, 76%); }
-html[data-rpgs-theme="dark"] .rls-chip.collapsed { border-radius: 50%; border-left-width: 1px; border-right-width: 1px; }
-html[data-rpgs-theme="dark"] .rls-chip .rls-name { font-family: 'RPGS Cormorant', Georgia, serif; font-size: 0.88rem; color: hsl(var(--rls-hue, 265), 78%, 84%); }
 
 /* FIELD JOURNAL (fan): stitched leather header & warm parchment */
 html[data-rpgs-theme="fan"] #rls-roster {
@@ -1700,41 +1628,6 @@ html[data-rpgs-theme="fan"] #rls-roster input.text_pole,
 html[data-rpgs-theme="fan"] #rls-roster .menu_button { background: rgba(255, 252, 242, 0.88); color: #2b2014; border: 1px solid rgba(87, 60, 34, 0.45); }
 html[data-rpgs-theme="fan"] #rls-roster input.text_pole::placeholder { color: #6b5230; opacity: 1; }
 html[data-rpgs-theme="fan"] #rls-roster .menu_button:hover { background: #573c22; color: #f4ecd6; }
-
-html[data-rpgs-theme="fan"] .rls-chip {
-    border-radius: 6px;
-    background: radial-gradient(circle at 80% 30%, rgba(160, 120, 60, 0.14), transparent 60%), #f2e8d0;
-    border: 1px solid rgba(87, 60, 34, 0.48);
-    border-left: 4px solid hsl(var(--rls-hue, 35), 48%, 36%);
-    color: #2b2014;
-    backdrop-filter: none; -webkit-backdrop-filter: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
-}
-html[data-rpgs-theme="fan"] .rls-chip.right { border-left: 1px solid rgba(87, 60, 34, 0.48); border-right: 4px solid hsl(var(--rls-hue, 35), 48%, 36%); }
-html[data-rpgs-theme="fan"] .rls-chip.collapsed { border-radius: 50%; border-left-width: 1px; border-right-width: 1px; }
-html[data-rpgs-theme="fan"] .rls-chip.left::after { border-left-color: #d6c39b; }
-html[data-rpgs-theme="fan"] .rls-chip.right::after { border-right-color: #d6c39b; }
-html[data-rpgs-theme="fan"] .rls-chip .rls-name { font-family: 'RPGS Caveat', cursive; font-size: 1.04rem; color: #3a2c18; text-shadow: none; }
-html[data-rpgs-theme="fan"] .rls-chip .rls-text { color: #2b2014; text-shadow: none; }
-html[data-rpgs-theme="fan"] .rls-chip .rls-action { color: #543d20; opacity: 1; }
-html[data-rpgs-theme="fan"] .rls-chip .rls-acts i { color: #573c22; }
-html[data-rpgs-theme="fan"] .rls-chip .rls-ask-in { background: #fffdf6; color: #2b2014; border-color: rgba(87, 60, 34, 0.45); }
-html[data-rpgs-theme="fan"] .rls-chip .rls-ask-send { color: #573c22; }
-html[data-rpgs-theme="fan"] .rls-chip.think { background: #ebe4d2; border-style: dashed; border-color: #6a5330; }
-html[data-rpgs-theme="fan"] .rls-chip.whisper { background: #e8dcc1; }
-
-@media (max-width: 700px) {
-    .rls-chip:not(.collapsed) { background: linear-gradient(145deg, rgba(30, 24, 42, 0.95), rgba(16, 13, 25, 0.97)); }
-    .rls-chip.think:not(.collapsed) { background: linear-gradient(145deg, rgba(24, 38, 64, 0.95), rgba(14, 22, 38, 0.97)); }
-    .rls-chip.whisper:not(.collapsed) { background: linear-gradient(145deg, rgba(36, 33, 50, 0.95), rgba(22, 20, 34, 0.97)); }
-    html[data-rpgs-theme="det"] .rls-chip:not(.collapsed) { background: #f3ead3; }
-    html[data-rpgs-theme="det"] .rls-chip.think:not(.collapsed) { background: #e8eff6; }
-    html[data-rpgs-theme="cute"] .rls-chip:not(.collapsed) { background: #fff8fb; }
-    html[data-rpgs-theme="cute"] .rls-chip.think:not(.collapsed) { background: #eef4ff; }
-    html[data-rpgs-theme="dark"] .rls-chip:not(.collapsed) { background: #1e172c; }
-    html[data-rpgs-theme="fan"] .rls-chip:not(.collapsed) { background: #f2e8d0; }
-    html[data-rpgs-theme="fan"] .rls-chip.think:not(.collapsed) { background: #ebe4d2; }
-}
 
 /* 1.11.1 — Pending item chips inside Novel Mode (.rls-vn-pending) */
 .rls-vn.has-pending .rls-vn-box { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 98px); }
