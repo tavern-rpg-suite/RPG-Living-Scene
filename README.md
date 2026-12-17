@@ -119,6 +119,9 @@ shows the current state.
 
 # 📖 Visual Novel & Cinema Mode
 
+<img width="1887" height="899" alt="Screenshot_13" src="https://github.com/user-attachments/assets/89949274-5093-4ccb-8498-792592cd2d9d" />
+
+
 **Version 1.11.0**
 
 ---
