@@ -58,7 +58,7 @@ Everything else is optional tuning: reaction chance, max reactions per message, 
 
 - **RPG Diary** — NPC dossiers become scene characters, with their role and personality feeding the prompt.
 - **RPG Scene Card** — drives Novel Mode's corner info strip and live atmospheric lighting/weather effects.
-- **Suite Themes** — Roster and floating chat bubbles automatically adapt to all five suite looks (`Wax`, `Detective`, `Cute`, `Midnight Garden`, `Field Journal`).
+- **Suite Themes** — the Roster drawer automatically adapts to all five suite looks (`Wax`, `Detective`, `Cute`, `Midnight Garden`, `Field Journal`).
 - **Dual-Model Thoughts** — the left column starts lower by default so the two don't overlap; adjust the offsets in settings if your layout differs.
 
 ## 💾 Storage
@@ -130,7 +130,7 @@ shows the current state.
   - **Journal voice replay** — each voiced row in the Novel Journal has a direct play/stop button.
 - 🌦️ **Scene Atmosphere** *(optional, `Atmosphere from Scene Card`)* — reads time of day and weather from RPG Scene Card to tint lighting (`dawn`, `day`, `dusk`, `night`) and render subtle particles (`rain`, `storm`, `snow`, `fog`, `motes`, softened indoors), while hiding the card's own background particle layer behind Novel Mode.
 - 🎙️ **Unified RU / EN voice matching** — Cyrillic and Latin spellings of the same character name automatically resolve to one shared voice (prioritizing the character card), and duplicate saved voice entries are merged automatically on load and chat switch.
-- 🎨 **Suite-themed Roster & bubbles + polish** — the Roster drawer and floating chat bubbles adapt cleanly across all five suite themes (`Wax`, `Detective`, `Cute`, `Midnight Garden`, `Field Journal`) with per-character hue accents; layered `Escape` handling keeps Memories viewer/gallery navigation isolated, and bubble tracking is `requestAnimationFrame`-coalesced for smooth scrolling.
+- 🎨 **Suite-themed Roster + polish** — the Roster drawer adapts cleanly across all five suite themes (`Wax`, `Detective`, `Cute`, `Midnight Garden`, `Field Journal`); layered `Escape` handling keeps Memories viewer/gallery navigation isolated, and bubble tracking is `requestAnimationFrame`-coalesced for smooth scrolling.
 
 ## Screenshots
 <img width="1898" height="873" alt="626275503-6747279d-a001-446b-a3b4-4b0f798e4f7f" src="https://github.com/user-attachments/assets/4709868b-6f66-4ce9-a524-fb3fd9b96e99" />
